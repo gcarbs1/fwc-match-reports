@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Every Kilometre of the Group Stage — FIFA World Cup 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #e8e4da;
+    --sheet: #fbf7ee;
+    --ink: #22313b;
+    --muted: #5f7280;
+    --faint: #9aa9b2;
+    --track: #e3dccb;
+    --grid: #ece5d5;
+    --accent: #1b87b4;
+    --accent-deep: #0e5f83;
+    --warm: #c2762e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    font-family: 'Outfit', sans-serif;
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+  .sheet {
+    width: min(960px, 100%);
+    background: var(--sheet);
+    box-shadow: 0 8px 40px rgba(40,50,60,0.22);
+    padding: 52px 56px 40px;
+  }
+
+  /* ---------- header ---------- */
+  .kick {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 46px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    line-height: 1.05;
+    margin-bottom: 18px;
+  }
+  h1 .w { color: var(--accent-deep); font-style: italic; }
+  .lead {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 620px;
+    margin-bottom: 30px;
+  }
+  .lead b { font-style: normal; font-weight: 600; color: var(--ink); }
+
+  /* ---------- stat tiles ---------- */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    padding: 20px 0 24px;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1px solid var(--track);
+    margin-bottom: 34px;
+  }
+  .kpi .label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .kpi .value {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.5px;
+  }
+  .kpi .value small { font-size: 17px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .kpi .note { font-size: 11.5px; color: var(--faint); margin-top: 6px; }
+
+  /* ---------- board ---------- */
+  .board-wrap { position: relative; }
+  .gridlines {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: var(--plot-left);
+    right: var(--plot-right);
+    pointer-events: none;
+  }
+  .gridlines .gl {
+    position: absolute; top: 0; bottom: 0;
+    width: 1px; background: var(--grid);
+  }
+  .gridlines .gl.median { background: var(--warm); opacity: 0.55; }
+
+  :root { --plot-left: 272px; --plot-right: 84px; }
+
+  .axis {
+    display: grid;
+    grid-template-columns: 30px 30px 170px 30px 1fr 72px;
+    align-items: end;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .axis .scale { grid-column: 5; position: relative; height: 26px; margin: 0 12px; }
+  .axis .tick {
+    position: absolute;
+    transform: translateX(-50%);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--faint);
+    bottom: 0;
+  }
+  .axis .tick.median-tick {
+    color: var(--warm);
+    font-weight: 600;
+    bottom: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 8.5px;
+    white-space: nowrap;
+  }
+  .axis .colhead {
+    font-size: 9px; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--faint);
+    padding-bottom: 1px;
+  }
+  .axis .colhead.team { grid-column: 3; }
+  .axis .colhead.total { grid-column: 6; text-align: right; padding-right: 2px; }
+
+  .row {
+    display: grid;
+    grid-template-columns: 30px 30px 170px 30px 1fr 72px;
+    align-items: center;
+    height: 22px;
+    border-radius: 4px;
+    cursor: default;
+    outline: none;
+  }
+  .row:hover, .row:focus-visible { background: rgba(27,135,180,0.07); }
+  .row:focus-visible { box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .row .rank {
+    font-size: 9.5px; font-weight: 500; color: var(--faint);
+    text-align: right; padding-right: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .row .flag { font-size: 14px; line-height: 1; text-align: center; }
+  .row .name {
+    font-size: 12px; font-weight: 600; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    padding-left: 6px;
+  }
+  .row .grp {
+    font-size: 8.5px; font-weight: 600; letter-spacing: 0.1em;
+    color: var(--faint); text-align: center;
+  }
+  .row .lane { position: relative; height: 100%; margin: 0 12px; }
+  .row .lane .rail {
+    position: absolute; left: 0; right: 0; top: 50%;
+    height: 1px; background: var(--track);
+  }
+  .row .lane .dot {
+    position: absolute; top: 50%;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px var(--sheet);
+    transition: transform 0.12s ease;
+  }
+  .row:hover .lane .dot, .row:focus-visible .lane .dot {
+    transform: translate(-50%, -50%) scale(1.35);
+    background: var(--accent-deep);
+  }
+  .row .val {
+    font-size: 11.5px; font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right; padding-right: 2px;
+    color: var(--ink);
+  }
+  .row .val small { font-weight: 400; color: var(--faint); font-size: 9px; }
+
+  /* ---------- annotation ---------- */
+  .anno {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--accent-deep);
+    margin: 14px 0 0 var(--plot-left);
+    max-width: 430px;
+    line-height: 1.45;
+  }
+
+  /* ---------- tooltip ---------- */
+  .tip {
+    position: fixed;
+    z-index: 10;
+    background: var(--ink);
+    color: #f4efe4;
+    border-radius: 6px;
+    padding: 12px 14px;
+    width: 250px;
+    font-size: 11.5px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.1s;
+    box-shadow: 0 6px 24px rgba(20,30,40,0.35);
+  }
+  .tip.show { opacity: 1; }
+  .tip .t-head {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 13px; font-weight: 600; margin-bottom: 2px;
+  }
+  .tip .t-grp { font-size: 9px; font-weight: 600; letter-spacing: 0.14em; color: #9fb3bf; margin-left: auto; }
+  .tip .t-sub { color: #9fb3bf; font-size: 10.5px; margin-bottom: 9px; }
+  .tip .t-match {
+    display: flex; align-items: baseline; gap: 6px;
+    padding: 3px 0;
+    border-top: 1px solid rgba(244,239,228,0.12);
+  }
+  .tip .t-match .opp { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tip .t-match .d { color: #9fb3bf; font-size: 9.5px; }
+  .tip .t-match .km { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* ---------- footer ---------- */
+  .footer {
+    display: flex; justify-content: space-between;
+    margin-top: 30px; padding-top: 12px;
+    border-top: 1px solid var(--track);
+    font-size: 10px; letter-spacing: 0.08em;
+    color: var(--faint);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 760px) {
+    .sheet { padding: 32px 20px; }
+    h1 { font-size: 32px; }
+    .kpis { grid-template-columns: 1fr; gap: 14px; }
+    :root { --plot-left: 208px; --plot-right: 74px; }
+    .axis, .row { grid-template-columns: 22px 24px 116px 22px 1fr 62px; }
+    .row .name { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="kick">FIFA World Cup 2026 &middot; Group Stage &middot; Physical Data</div>
+  <h1>Every kilometre<br>of the <span class="w">group stage</span></h1>
+  <p class="lead">
+    Across 72 group-stage matches, the 48 national teams covered
+    <b>16,148 km</b> between them &mdash; tracked player by player in FIFA's
+    post-match reports. Ranked below: the ground each side covered over its
+    three matches.
+  </p>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="label">Total distance, all teams</div>
+      <div class="value">16,148 <small>km</small></div>
+      <div class="note">&asymp; 40% of Earth's circumference</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Most ground covered</div>
+      <div class="value">358.6 <small>km &middot; USA</small></div>
+      <div class="note">119.5 km per match, highest of the 48</div>
+    </div>
+    <div class="kpi">
+      <div class="label">First to last</div>
+      <div class="value">48.6 <small>km</small></div>
+      <div class="note">gap between USA (1st) and Qatar (48th)</div>
+    </div>
+  </div>
+
+  <div class="board-wrap" id="board-wrap">
+    <div class="gridlines" id="gridlines"></div>
+    <div class="axis" id="axis">
+      <div class="colhead team">Team</div>
+      <div class="scale" id="axis-scale"></div>
+      <div class="colhead total">Total km</div>
+    </div>
+    <div id="board"></div>
+  </div>
+
+  <div class="anno" id="anno">
+    Hover any row for the match-by-match breakdown &mdash; opponents, dates
+    and distance in each of the three games.
+  </div>
+
+  <div class="footer">
+    <span>Source: FIFA Training Centre &middot; Post-Match Summary Reports</span>
+    <span>Team distance = sum of all players' total distance</span>
+  </div>
+</div>
+
+<div class="tip" id="tip"></div>
+
+<script>
+const DATA = [{"team": "USA", "group": "D", "total": 358.6, "avg": 119.5, "matches": [{"opponent": "Paraguay", "km": 119.9, "date": "12 June"}, {"opponent": "Australia", "km": 111.1, "date": "19 June"}, {"opponent": "Türkiye", "km": 127.6, "date": "25 June"}]}, {"team": "Germany", "group": "E", "total": 356.6, "avg": 118.9, "matches": [{"opponent": "Curaçao", "km": 116.2, "date": "14 June"}, {"opponent": "Côte d'Ivoire", "km": 125.8, "date": "20 June"}, {"opponent": "Ecuador", "km": 114.5, "date": "25 June"}]}, {"team": "Türkiye", "group": "D", "total": 350.8, "avg": 116.9, "matches": [{"opponent": "Australia", "km": 112.5, "date": "13 June"}, {"opponent": "Paraguay", "km": 123.3, "date": "19 June"}, {"opponent": "USA", "km": 115.0, "date": "25 June"}]}, {"team": "Norway", "group": "I", "total": 350.0, "avg": 116.7, "matches": [{"opponent": "Iraq", "km": 116.3, "date": "16 June"}, {"opponent": "Senegal", "km": 120.3, "date": "22 June"}, {"opponent": "France", "km": 113.5, "date": "26 June"}]}, {"team": "New Zealand", "group": "G", "total": 349.0, "avg": 116.3, "matches": [{"opponent": "IR Iran", "km": 112.9, "date": "15 June"}, {"opponent": "Egypt", "km": 118.5, "date": "21 June"}, {"opponent": "Belgium", "km": 117.6, "date": "26 June"}]}, {"team": "Czechia", "group": "A", "total": 348.8, "avg": 116.3, "matches": [{"opponent": "Korea Republic", "km": 117.6, "date": "11 June"}, {"opponent": "South Africa", "km": 119.6, "date": "18 June"}, {"opponent": "Mexico", "km": 111.6, "date": "24 June"}]}, {"team": "Scotland", "group": "C", "total": 348.6, "avg": 116.2, "matches": [{"opponent": "Haiti", "km": 117.6, "date": "13 June"}, {"opponent": "Morocco", "km": 117.8, "date": "19 June"}, {"opponent": "Brazil", "km": 113.2, "date": "24 June"}]}, {"team": "Jordan", "group": "J", "total": 347.3, "avg": 115.8, "matches": [{"opponent": "Austria", "km": 119.2, "date": "16 June"}, {"opponent": "Algeria", "km": 117.5, "date": "22 June"}, {"opponent": "Argentina", "km": 110.6, "date": "27 June"}]}, {"team": "Egypt", "group": "G", "total": 346.8, "avg": 115.6, "matches": [{"opponent": "Belgium", "km": 111.3, "date": "15 June"}, {"opponent": "New Zealand", "km": 118.3, "date": "21 June"}, {"opponent": "IR Iran", "km": 117.2, "date": "26 June"}]}, {"team": "Australia", "group": "D", "total": 345.9, "avg": 115.3, "matches": [{"opponent": "Türkiye", "km": 116.6, "date": "13 June"}, {"opponent": "USA", "km": 112.8, "date": "19 June"}, {"opponent": "Paraguay", "km": 116.4, "date": "25 June"}]}, {"team": "Belgium", "group": "G", "total": 344.9, "avg": 115.0, "matches": [{"opponent": "Egypt", "km": 113.3, "date": "15 June"}, {"opponent": "IR Iran", "km": 111.7, "date": "21 June"}, {"opponent": "New Zealand", "km": 119.8, "date": "26 June"}]}, {"team": "IR Iran", "group": "G", "total": 344.4, "avg": 114.8, "matches": [{"opponent": "New Zealand", "km": 113.0, "date": "15 June"}, {"opponent": "Belgium", "km": 112.6, "date": "21 June"}, {"opponent": "Egypt", "km": 118.8, "date": "26 June"}]}, {"team": "Paraguay", "group": "D", "total": 344.3, "avg": 114.8, "matches": [{"opponent": "USA", "km": 114.3, "date": "12 June"}, {"opponent": "Türkiye", "km": 117.0, "date": "19 June"}, {"opponent": "Australia", "km": 113.1, "date": "25 June"}]}, {"team": "Spain", "group": "H", "total": 342.2, "avg": 114.1, "matches": [{"opponent": "Cabo Verde", "km": 115.5, "date": "15 June"}, {"opponent": "Saudi Arabia", "km": 115.5, "date": "21 June"}, {"opponent": "Uruguay", "km": 111.2, "date": "26 June"}]}, {"team": "Austria", "group": "J", "total": 341.4, "avg": 113.8, "matches": [{"opponent": "Jordan", "km": 120.4, "date": "16 June"}, {"opponent": "Argentina", "km": 107.8, "date": "22 June"}, {"opponent": "Algeria", "km": 113.3, "date": "27 June"}]}, {"team": "Morocco", "group": "C", "total": 341.4, "avg": 113.8, "matches": [{"opponent": "Brazil", "km": 114.9, "date": "13 June"}, {"opponent": "Scotland", "km": 115.4, "date": "19 June"}, {"opponent": "Haiti", "km": 111.2, "date": "24 June"}]}, {"team": "England", "group": "L", "total": 340.5, "avg": 113.5, "matches": [{"opponent": "Croatia", "km": 117.0, "date": "17 June"}, {"opponent": "Ghana", "km": 108.3, "date": "23 June"}, {"opponent": "Panama", "km": 115.2, "date": "27 June"}]}, {"team": "Senegal", "group": "I", "total": 339.8, "avg": 113.3, "matches": [{"opponent": "France", "km": 116.7, "date": "16 June"}, {"opponent": "Norway", "km": 111.2, "date": "22 June"}, {"opponent": "Iraq", "km": 111.9, "date": "26 June"}]}, {"team": "Mexico", "group": "A", "total": 338.5, "avg": 112.8, "matches": [{"opponent": "South Africa", "km": 107.3, "date": "11 June"}, {"opponent": "Korea Republic", "km": 116.5, "date": "18 June"}, {"opponent": "Czechia", "km": 114.7, "date": "24 June"}]}, {"team": "Saudi Arabia", "group": "H", "total": 338.5, "avg": 112.8, "matches": [{"opponent": "Uruguay", "km": 109.5, "date": "15 June"}, {"opponent": "Spain", "km": 115.0, "date": "21 June"}, {"opponent": "Cabo Verde", "km": 113.9, "date": "26 June"}]}, {"team": "Brazil", "group": "C", "total": 338.0, "avg": 112.7, "matches": [{"opponent": "Morocco", "km": 113.7, "date": "13 June"}, {"opponent": "Haiti", "km": 113.6, "date": "19 June"}, {"opponent": "Scotland", "km": 110.7, "date": "24 June"}]}, {"team": "Uruguay", "group": "H", "total": 337.5, "avg": 112.5, "matches": [{"opponent": "Saudi Arabia", "km": 110.9, "date": "15 June"}, {"opponent": "Cabo Verde", "km": 112.8, "date": "21 June"}, {"opponent": "Spain", "km": 113.8, "date": "26 June"}]}, {"team": "Uzbekistan", "group": "K", "total": 337.4, "avg": 112.5, "matches": [{"opponent": "Colombia", "km": 112.0, "date": "17 June"}, {"opponent": "Portugal", "km": 109.6, "date": "23 June"}, {"opponent": "Congo DR", "km": 115.8, "date": "27 June"}]}, {"team": "Canada", "group": "B", "total": 337.2, "avg": 112.4, "matches": [{"opponent": "Bosnia and Herzegovina", "km": 111.3, "date": "12 June"}, {"opponent": "Qatar", "km": 111.2, "date": "18 June"}, {"opponent": "Switzerland", "km": 114.6, "date": "24 June"}]}, {"team": "France", "group": "I", "total": 337.0, "avg": 112.3, "matches": [{"opponent": "Senegal", "km": 120.2, "date": "16 June"}, {"opponent": "Iraq", "km": 107.7, "date": "22 June"}, {"opponent": "Norway", "km": 109.1, "date": "26 June"}]}, {"team": "Panama", "group": "L", "total": 336.7, "avg": 112.2, "matches": [{"opponent": "Ghana", "km": 117.3, "date": "17 June"}, {"opponent": "Croatia", "km": 108.2, "date": "23 June"}, {"opponent": "England", "km": 111.3, "date": "27 June"}]}, {"team": "Bosnia and Herzegovina", "group": "B", "total": 336.5, "avg": 112.2, "matches": [{"opponent": "Canada", "km": 109.5, "date": "12 June"}, {"opponent": "Switzerland", "km": 113.1, "date": "18 June"}, {"opponent": "Qatar", "km": 113.8, "date": "24 June"}]}, {"team": "Cabo Verde", "group": "H", "total": 335.2, "avg": 111.7, "matches": [{"opponent": "Spain", "km": 112.4, "date": "15 June"}, {"opponent": "Uruguay", "km": 107.4, "date": "21 June"}, {"opponent": "Saudi Arabia", "km": 115.5, "date": "26 June"}]}, {"team": "Korea Republic", "group": "A", "total": 335.0, "avg": 111.7, "matches": [{"opponent": "Czechia", "km": 111.8, "date": "11 June"}, {"opponent": "Mexico", "km": 112.1, "date": "18 June"}, {"opponent": "South Africa", "km": 111.0, "date": "24 June"}]}, {"team": "Croatia", "group": "L", "total": 334.2, "avg": 111.4, "matches": [{"opponent": "England", "km": 113.7, "date": "17 June"}, {"opponent": "Panama", "km": 110.0, "date": "23 June"}, {"opponent": "Ghana", "km": 110.5, "date": "27 June"}]}, {"team": "Switzerland", "group": "B", "total": 334.2, "avg": 111.4, "matches": [{"opponent": "Qatar", "km": 109.4, "date": "13 June"}, {"opponent": "Bosnia and Herzegovina", "km": 114.9, "date": "18 June"}, {"opponent": "Canada", "km": 109.9, "date": "24 June"}]}, {"team": "Haiti", "group": "C", "total": 334.1, "avg": 111.4, "matches": [{"opponent": "Scotland", "km": 113.7, "date": "13 June"}, {"opponent": "Brazil", "km": 112.8, "date": "19 June"}, {"opponent": "Morocco", "km": 107.5, "date": "24 June"}]}, {"team": "Congo DR", "group": "K", "total": 333.5, "avg": 111.2, "matches": [{"opponent": "Portugal", "km": 112.4, "date": "17 June"}, {"opponent": "Colombia", "km": 106.0, "date": "23 June"}, {"opponent": "Uzbekistan", "km": 115.1, "date": "27 June"}]}, {"team": "Tunisia", "group": "F", "total": 333.3, "avg": 111.1, "matches": [{"opponent": "Sweden", "km": 109.7, "date": "14 June"}, {"opponent": "Japan", "km": 112.4, "date": "20 June"}, {"opponent": "Netherlands", "km": 111.1, "date": "25 June"}]}, {"team": "Sweden", "group": "F", "total": 332.5, "avg": 110.8, "matches": [{"opponent": "Tunisia", "km": 111.3, "date": "14 June"}, {"opponent": "Netherlands", "km": 110.1, "date": "20 June"}, {"opponent": "Japan", "km": 111.1, "date": "25 June"}]}, {"team": "Japan", "group": "F", "total": 331.9, "avg": 110.6, "matches": [{"opponent": "Netherlands", "km": 109.4, "date": "14 June"}, {"opponent": "Tunisia", "km": 112.2, "date": "20 June"}, {"opponent": "Sweden", "km": 110.2, "date": "25 June"}]}, {"team": "Ghana", "group": "L", "total": 331.3, "avg": 110.4, "matches": [{"opponent": "Panama", "km": 119.0, "date": "17 June"}, {"opponent": "England", "km": 105.9, "date": "23 June"}, {"opponent": "Croatia", "km": 106.4, "date": "27 June"}]}, {"team": "Algeria", "group": "J", "total": 330.8, "avg": 110.3, "matches": [{"opponent": "Argentina", "km": 109.3, "date": "16 June"}, {"opponent": "Jordan", "km": 116.3, "date": "22 June"}, {"opponent": "Austria", "km": 105.2, "date": "27 June"}]}, {"team": "Côte d'Ivoire", "group": "E", "total": 329.2, "avg": 109.7, "matches": [{"opponent": "Ecuador", "km": 109.6, "date": "14 June"}, {"opponent": "Germany", "km": 113.1, "date": "20 June"}, {"opponent": "Curaçao", "km": 106.4, "date": "25 June"}]}, {"team": "Iraq", "group": "I", "total": 328.5, "avg": 109.5, "matches": [{"opponent": "Norway", "km": 111.7, "date": "16 June"}, {"opponent": "France", "km": 112.1, "date": "22 June"}, {"opponent": "Senegal", "km": 104.7, "date": "26 June"}]}, {"team": "Portugal", "group": "K", "total": 324.0, "avg": 108.0, "matches": [{"opponent": "Congo DR", "km": 109.8, "date": "17 June"}, {"opponent": "Uzbekistan", "km": 110.2, "date": "23 June"}, {"opponent": "Colombia", "km": 104.0, "date": "27 June"}]}, {"team": "Ecuador", "group": "E", "total": 322.0, "avg": 107.3, "matches": [{"opponent": "Côte d'Ivoire", "km": 108.4, "date": "14 June"}, {"opponent": "Curaçao", "km": 103.7, "date": "20 June"}, {"opponent": "Germany", "km": 109.8, "date": "25 June"}]}, {"team": "South Africa", "group": "A", "total": 320.9, "avg": 107.0, "matches": [{"opponent": "Mexico", "km": 97.1, "date": "11 June"}, {"opponent": "Czechia", "km": 112.0, "date": "18 June"}, {"opponent": "Korea Republic", "km": 111.8, "date": "24 June"}]}, {"team": "Argentina", "group": "J", "total": 318.7, "avg": 106.2, "matches": [{"opponent": "Algeria", "km": 108.4, "date": "16 June"}, {"opponent": "Austria", "km": 104.4, "date": "22 June"}, {"opponent": "Jordan", "km": 105.9, "date": "27 June"}]}, {"team": "Netherlands", "group": "F", "total": 318.1, "avg": 106.0, "matches": [{"opponent": "Japan", "km": 102.9, "date": "14 June"}, {"opponent": "Sweden", "km": 108.4, "date": "20 June"}, {"opponent": "Tunisia", "km": 106.8, "date": "25 June"}]}, {"team": "Curaçao", "group": "E", "total": 315.8, "avg": 105.3, "matches": [{"opponent": "Germany", "km": 103.5, "date": "14 June"}, {"opponent": "Ecuador", "km": 106.1, "date": "20 June"}, {"opponent": "Côte d'Ivoire", "km": 106.2, "date": "25 June"}]}, {"team": "Colombia", "group": "K", "total": 315.7, "avg": 105.2, "matches": [{"opponent": "Uzbekistan", "km": 108.7, "date": "17 June"}, {"opponent": "Congo DR", "km": 104.0, "date": "23 June"}, {"opponent": "Portugal", "km": 103.0, "date": "27 June"}]}, {"team": "Qatar", "group": "B", "total": 310.0, "avg": 103.3, "matches": [{"opponent": "Switzerland", "km": 109.2, "date": "13 June"}, {"opponent": "Canada", "km": 90.8, "date": "18 June"}, {"opponent": "Bosnia and Herzegovina", "km": 110.0, "date": "24 June"}]}];
+
+const FLAGS = {
+  "USA":"\u{1F1FA}\u{1F1F8}","Germany":"\u{1F1E9}\u{1F1EA}","Türkiye":"\u{1F1F9}\u{1F1F7}",
+  "Norway":"\u{1F1F3}\u{1F1F4}","New Zealand":"\u{1F1F3}\u{1F1FF}","Czechia":"\u{1F1E8}\u{1F1FF}",
+  "Scotland":"\u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}",
+  "Jordan":"\u{1F1EF}\u{1F1F4}","Egypt":"\u{1F1EA}\u{1F1EC}","Australia":"\u{1F1E6}\u{1F1FA}",
+  "Belgium":"\u{1F1E7}\u{1F1EA}","IR Iran":"\u{1F1EE}\u{1F1F7}","Paraguay":"\u{1F1F5}\u{1F1FE}",
+  "Spain":"\u{1F1EA}\u{1F1F8}","Austria":"\u{1F1E6}\u{1F1F9}","Morocco":"\u{1F1F2}\u{1F1E6}",
+  "England":"\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}",
+  "Senegal":"\u{1F1F8}\u{1F1F3}","Saudi Arabia":"\u{1F1F8}\u{1F1E6}","Mexico":"\u{1F1F2}\u{1F1FD}",
+  "Brazil":"\u{1F1E7}\u{1F1F7}","Uruguay":"\u{1F1FA}\u{1F1FE}","Uzbekistan":"\u{1F1FA}\u{1F1FF}",
+  "Canada":"\u{1F1E8}\u{1F1E6}","France":"\u{1F1EB}\u{1F1F7}","Panama":"\u{1F1F5}\u{1F1E6}",
+  "Bosnia and Herzegovina":"\u{1F1E7}\u{1F1E6}","Cabo Verde":"\u{1F1E8}\u{1F1FB}",
+  "Korea Republic":"\u{1F1F0}\u{1F1F7}","Croatia":"\u{1F1ED}\u{1F1F7}","Switzerland":"\u{1F1E8}\u{1F1ED}",
+  "Haiti":"\u{1F1ED}\u{1F1F9}","Congo DR":"\u{1F1E8}\u{1F1E9}","Tunisia":"\u{1F1F9}\u{1F1F3}",
+  "Sweden":"\u{1F1F8}\u{1F1EA}","Japan":"\u{1F1EF}\u{1F1F5}","Ghana":"\u{1F1EC}\u{1F1ED}",
+  "Algeria":"\u{1F1E9}\u{1F1FF}","Côte d'Ivoire":"\u{1F1E8}\u{1F1EE}","Iraq":"\u{1F1EE}\u{1F1F6}",
+  "Portugal":"\u{1F1F5}\u{1F1F9}","Ecuador":"\u{1F1EA}\u{1F1E8}","South Africa":"\u{1F1FF}\u{1F1E6}",
+  "Argentina":"\u{1F1E6}\u{1F1F7}","Netherlands":"\u{1F1F3}\u{1F1F1}","Curaçao":"\u{1F1E8}\u{1F1FC}",
+  "Colombia":"\u{1F1E8}\u{1F1F4}","Qatar":"\u{1F1F6}\u{1F1E6}"
+};
+
+const MIN = 300, MAX = 365;
+const MEDIAN = 337.1;
+const pct = v => ((v - MIN) / (MAX - MIN) * 100);
+
+const gridlines = document.getElementById('gridlines');
+const axisScale = document.getElementById('axis-scale');
+for (let t = 300; t <= 360; t += 10) {
+  const gl = document.createElement('div');
+  gl.className = 'gl';
+  gl.style.left = pct(t) + '%';
+  gridlines.appendChild(gl);
+  const lb = document.createElement('div');
+  lb.className = 'tick';
+  lb.style.left = pct(t) + '%';
+  lb.textContent = t === 360 ? '360 km' : t;
+  axisScale.appendChild(lb);
+}
+const ml = document.createElement('div');
+ml.className = 'gl median';
+ml.style.left = pct(MEDIAN) + '%';
+gridlines.appendChild(ml);
+const mt = document.createElement('div');
+mt.className = 'tick median-tick';
+mt.style.left = pct(MEDIAN) + '%';
+mt.textContent = 'median ' + MEDIAN;
+axisScale.appendChild(mt);
+
+const board = document.getElementById('board');
+const tip = document.getElementById('tip');
+
+DATA.forEach((d, i) => {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.tabIndex = 0;
+  row.innerHTML = `
+    <div class="rank">${String(i + 1).padStart(2, '0')}</div>
+    <div class="flag">${FLAGS[d.team] || ''}</div>
+    <div class="name">${d.team}</div>
+    <div class="grp">${d.group}</div>
+    <div class="lane">
+      <div class="rail"></div>
+      <div class="dot" style="left:${pct(d.total)}%"></div>
+    </div>
+    <div class="val">${d.total.toFixed(1)}</div>`;
+
+  const show = (x, y) => {
+    tip.innerHTML = `
+      <div class="t-head">${FLAGS[d.team] || ''} ${d.team}
+        <span class="t-grp">GROUP ${d.group}</span></div>
+      <div class="t-sub">${d.total.toFixed(1)} km total &middot; ${d.avg.toFixed(1)} km per match</div>
+      ${d.matches.map(m => `
+        <div class="t-match">
+          <span class="opp">vs ${m.opponent}</span>
+          <span class="d">${m.date}</span>
+          <span class="km">${m.km.toFixed(1)}</span>
+        </div>`).join('')}`;
+    tip.classList.add('show');
+    position(x, y);
+  };
+  const position = (x, y) => {
+    const w = 250, pad = 14;
+    let left = x + pad, top = y + pad;
+    if (left + w > innerWidth - 8) left = x - w - pad;
+    if (top + tip.offsetHeight > innerHeight - 8) top = y - tip.offsetHeight - pad;
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  };
+
+  row.addEventListener('mousemove', e => show(e.clientX, e.clientY));
+  row.addEventListener('mouseleave', () => tip.classList.remove('show'));
+  row.addEventListener('focus', () => {
+    const r = row.getBoundingClientRect();
+    show(r.left + r.width * 0.55, r.top);
+  });
+  row.addEventListener('blur', () => tip.classList.remove('show'));
+
+  board.appendChild(row);
+});
+</script>
+</body>
+</html>
