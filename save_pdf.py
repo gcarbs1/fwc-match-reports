@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Export viz.html to a high-quality A4 PDF using a local Chrome/Chromium install.
+"""Export *_viz.html pages to high-quality A4 PDFs using a local Chrome/Chromium install.
 
 Usage:
-    python3 save_pdf.py [input.html] [output.pdf]
-
-Defaults to viz.html -> viz.pdf in this same folder.
+    python3 save_pdf.py                    # export every *_viz.html in this folder
+    python3 save_pdf.py 2_viz.html         # export just this one -> 2_viz.pdf
+    python3 save_pdf.py input.html out.pdf # explicit input/output
 """
 import platform
 import shutil
@@ -67,6 +67,13 @@ def export(input_html: Path, output_pdf: Path) -> None:
 
 
 if __name__ == "__main__":
-    in_path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "viz.html"
-    out_path = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "viz.pdf"
-    export(in_path, out_path)
+    if len(sys.argv) > 1:
+        in_path = Path(sys.argv[1])
+        out_path = Path(sys.argv[2]) if len(sys.argv) > 2 else in_path.with_suffix(".pdf")
+        export(in_path, out_path)
+    else:
+        pages = sorted(ROOT.glob("*_viz.html"))
+        if not pages:
+            sys.exit("No *_viz.html files found in this folder.")
+        for html_path in pages:
+            export(html_path, html_path.with_suffix(".pdf"))
