@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Average distance covered and top speed of every team in the group stage of the 2026 FIFA World Cup."
+    />
+    <meta name="theme-color" content="#e8e4da" />
+    <title>Distance vs Top Speed — FIFA World Cup 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://hatscripts.github.io" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="html/styles.css" />
+  </head>
+  <body>
+    <main class="sheet">
+      <!-- 1. Title and description -->
+      <header class="masthead">
+        <div class="head-text">
+          <h1>Distance vs top speed<br />by every group-stage nation</h1>
+          <p class="lead">
+            72 matches, 48 teams, tracked player by player in FIFA's
+            post-match reports. Each dot is a team's per-game average.
+          </p>
+        </div>
+      </header>
+
+      <!-- 2. Scatter plot, drawn by html/app.js -->
+      <section class="chart-wrap" aria-label="Distance and top speed by team">
+        <div class="axis-title-y">Top speed, km/h &middot; per-game average</div>
+        <div class="plot-inner" id="plot-inner"></div>
+      </section>
+      <div class="axis-title-x">Total distance, km &middot; per-game average</div>
+
+      <!-- 3. Source -->
+      <footer class="footer">
+        <span>Source: FIFA Training Centre &middot; Post-Match Summary Reports</span>
+      </footer>
+    </main>
+
+    <script src="html/data/teams.js"></script>
+    <script src="html/app.js"></script>
+  </body>
+</html>
