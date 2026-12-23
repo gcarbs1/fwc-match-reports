@@ -1,50 +1,821 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Average distance covered and top speed of every team in the group stage of the 2026 FIFA World Cup."
-    />
-    <meta name="theme-color" content="#e8e4da" />
-    <title>Distance vs Top Speed — FIFA World Cup 2026</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://hatscripts.github.io" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
-    />
-    <link rel="stylesheet" href="html/styles.css" />
-  </head>
-  <body>
-    <main class="sheet">
-      <!-- 1. Title and description -->
-      <header class="masthead">
-        <div class="head-text">
-          <h1>Distance vs top speed<br />by every group-stage nation</h1>
-          <p class="lead">
-            72 matches, 48 teams, tracked player by player in FIFA's
-            post-match reports. Each dot is a team's per-game average.
-          </p>
-        </div>
-      </header>
-
-      <!-- 2. Scatter plot, drawn by html/app.js -->
-      <section class="chart-wrap" aria-label="Distance and top speed by team">
-        <div class="axis-title-y">Top speed, km/h &middot; per-game average</div>
-        <div class="plot-inner" id="plot-inner"></div>
-      </section>
-      <div class="axis-title-x">Total distance, km &middot; per-game average</div>
-
-      <!-- 3. Source -->
-      <footer class="footer">
-        <span>Source: FIFA Training Centre &middot; Post-Match Summary Reports</span>
-      </footer>
-    </main>
-
-    <script src="html/data/teams.js"></script>
-    <script src="html/app.js"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Share of distance covered walking by every outfield player at the 2026 FIFA World Cup.">
+<title>How much of it was walking · 2026 World Cup</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,900&family=Archivo:wght@400;700&display=swap">
+<style>
+body { margin: 0; background: #fff; }
+main { max-width: 1600px; margin: 0 auto; }
+svg { display: block; width: 100%; height: auto; font-family: Archivo, sans-serif; }
+.title { font-family: Fraunces, serif; }
+.player { fill: #c9ccd2; }
+.player:hover { fill: #121212; }
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 1600 1000" role="img" aria-label="Share of distance walked by each outfield player at the 2026 World Cup">
+<text x="56.0" y="104.0" class="title" font-size="76" font-weight="900" fill="#121212" text-anchor="start">How much of it was walking</text>
+<text x="60.0" y="150.0" font-size="23" font-weight="400" fill="#121212" text-anchor="start">Share of each player’s distance covered under 7 km/h at the 2026 World Cup</text>
+<text x="60.0" y="180.0" font-size="17" font-weight="400" fill="#6c6c6c" text-anchor="start">One dot per player: 728 outfield players with at least 9 km in the tournament</text>
+<line x1="70.0" y1="888.0" x2="1530.0" y2="888.0" stroke="#d8d8d8" stroke-width="1"/>
+<line x1="541.0" y1="879.0" x2="541.0" y2="897.0" stroke="#121212" stroke-width="2.4"/>
+<text x="541.0" y="936.0" font-size="14" font-weight="700" fill="#121212" text-anchor="middle">median 37%</text>
+<text x="1530.0" y="936.0" font-size="13" font-weight="400" fill="#8a8a8a" text-anchor="end">more walking →</text>
+<line x1="136.4" y1="888.0" x2="136.4" y2="894.0" stroke="#8a8a8a" stroke-width="1"/>
+<text x="136.4" y="914.0" font-size="14" font-weight="400" fill="#6c6c6c" text-anchor="middle">25%</text>
+<line x1="302.3" y1="888.0" x2="302.3" y2="894.0" stroke="#8a8a8a" stroke-width="1"/>
+<text x="302.3" y="914.0" font-size="14" font-weight="400" fill="#6c6c6c" text-anchor="middle">30%</text>
+<line x1="468.2" y1="888.0" x2="468.2" y2="894.0" stroke="#8a8a8a" stroke-width="1"/>
+<text x="468.2" y="914.0" font-size="14" font-weight="400" fill="#6c6c6c" text-anchor="middle">35%</text>
+<line x1="634.1" y1="888.0" x2="634.1" y2="894.0" stroke="#8a8a8a" stroke-width="1"/>
+<text x="634.1" y="914.0" font-size="14" font-weight="400" fill="#6c6c6c" text-anchor="middle">40%</text>
+<line x1="800.0" y1="888.0" x2="800.0" y2="894.0" stroke="#8a8a8a" stroke-width="1"/>
+<text x="800.0" y="914.0" font-size="14" font-weight="400" fill="#6c6c6c" text-anchor="middle">45%</text>
+<line x1="965.9" y1="888.0" x2="965.9" y2="894.0" stroke="#8a8a8a" stroke-width="1"/>
+<text x="965.9" y="914.0" font-size="14" font-weight="400" fill="#6c6c6c" text-anchor="middle">50%</text>
+<line x1="1131.8" y1="888.0" x2="1131.8" y2="894.0" stroke="#8a8a8a" stroke-width="1"/>
+<text x="1131.8" y="914.0" font-size="14" font-weight="400" fill="#6c6c6c" text-anchor="middle">55%</text>
+<line x1="1297.7" y1="888.0" x2="1297.7" y2="894.0" stroke="#8a8a8a" stroke-width="1"/>
+<text x="1297.7" y="914.0" font-size="14" font-weight="400" fill="#6c6c6c" text-anchor="middle">60%</text>
+<line x1="1463.6" y1="888.0" x2="1463.6" y2="894.0" stroke="#8a8a8a" stroke-width="1"/>
+<text x="1463.6" y="914.0" font-size="14" font-weight="400" fill="#6c6c6c" text-anchor="middle">65%</text>
+<circle class="player" cx="174.7" cy="560.0" r="6.5"><title>Lewis FERGUSON (Scotland): 26.2% walking</title></circle>
+<circle class="player" cx="184.2" cy="572.6" r="6.5"><title>ZAID ISMAEL (Iraq): 26.4% walking</title></circle>
+<circle class="player" cx="188.4" cy="553.0" r="6.5"><title>Samir EL MOURABET (Morocco): 26.6% walking</title></circle>
+<circle class="player" cx="202.6" cy="560.0" r="6.5"><title>Michal SADILEK (Czechia): 27.0% walking</title></circle>
+<circle class="player" cx="204.5" cy="575.4" r="6.5"><title>Hicham BOUDAOUI (Algeria): 27.1% walking</title></circle>
+<circle class="player" cx="207.9" cy="544.6" r="6.5"><title>Samuel MOUTOUSSAMY (Congo DR): 27.2% walking</title></circle>
+<circle class="player" cx="208.8" cy="590.8" r="6.5"><title>Benjamin NYGREN (Sweden): 27.2% walking</title></circle>
+<circle class="player" cx="212.3" cy="529.2" r="6.5"><title>NASSER ALDAWSARI (Saudi Arabia): 27.3% walking</title></circle>
+<circle class="player" cx="216.8" cy="565.6" r="6.5"><title>Tomas SOUCEK (Czechia): 27.4% walking</title></circle>
+<circle class="player" cx="227.9" cy="554.4" r="6.5"><title>Giovanni REYNA (USA): 27.8% walking</title></circle>
+<circle class="player" cx="229.1" cy="575.4" r="6.5"><title>Elias SAAD (Tunisia): 27.8% walking</title></circle>
+<circle class="player" cx="241.0" cy="562.8" r="6.5"><title>Jeremy ANTONISSE (Curaçao): 28.2% walking</title></circle>
+<circle class="player" cx="241.5" cy="547.4" r="6.5"><title>Obed VARGAS (Mexico): 28.2% walking</title></circle>
+<circle class="player" cx="244.4" cy="578.2" r="6.5"><title>Jackson IRVINE (Australia): 28.3% walking</title></circle>
+<circle class="player" cx="244.6" cy="532.0" r="6.5"><title>Ajdin HRUSTIC (Australia): 28.3% walking</title></circle>
+<circle class="player" cx="245.7" cy="593.6" r="6.5"><title>GAVI (Spain): 28.3% walking</title></circle>
+<circle class="player" cx="245.9" cy="516.6" r="6.5"><title>MAHMOUD ALMARDI (Jordan): 28.3% walking</title></circle>
+<circle class="player" cx="248.4" cy="609.0" r="6.5"><title>MOSTAFA ZICO (Egypt): 28.4% walking</title></circle>
+<circle class="player" cx="250.6" cy="501.2" r="6.5"><title>Mikel MERINO (Spain): 28.4% walking</title></circle>
+<circle class="player" cx="253.6" cy="624.4" r="6.5"><title>ZIZO (Egypt): 28.5% walking</title></circle>
+<circle class="player" cx="253.7" cy="485.8" r="6.5"><title>Lamine CAMARA (Senegal): 28.5% walking</title></circle>
+<circle class="player" cx="263.1" cy="560.0" r="6.5"><title>Sarpreet SINGH (New Zealand): 28.8% walking</title></circle>
+<circle class="player" cx="264.6" cy="575.4" r="6.5"><title>ALI JASIM (Iraq): 28.9% walking</title></circle>
+<circle class="player" cx="266.3" cy="544.6" r="6.5"><title>BERNARDO SILVA (Portugal): 28.9% walking</title></circle>
+<circle class="player" cx="266.5" cy="590.8" r="6.5"><title>Alexandr SOJKA (Czechia): 28.9% walking</title></circle>
+<circle class="player" cx="266.5" cy="529.2" r="6.5"><title>Odiljon XAMROBEKOV (Uzbekistan): 28.9% walking</title></circle>
+<circle class="player" cx="266.6" cy="606.2" r="6.5"><title>YUSUF ABDURISAG (Qatar): 28.9% walking</title></circle>
+<circle class="player" cx="268.8" cy="513.8" r="6.5"><title>Ramiz ZERROUKI (Algeria): 29.0% walking</title></circle>
+<circle class="player" cx="271.1" cy="621.6" r="6.5"><title>ABDULLAH ALKHAIBARI (Saudi Arabia): 29.1% walking</title></circle>
+<circle class="player" cx="271.8" cy="498.4" r="6.5"><title>Anis SLIMANE (Tunisia): 29.1% walking</title></circle>
+<circle class="player" cx="273.9" cy="637.0" r="6.5"><title>Ismail JAKOBS (Senegal): 29.1% walking</title></circle>
+<circle class="player" cx="274.1" cy="483.0" r="6.5"><title>Ngalayel MUKAU (Congo DR): 29.1% walking</title></circle>
+<circle class="player" cx="275.4" cy="652.4" r="6.5"><title>Saman GHODDOS (IR Iran): 29.2% walking</title></circle>
+<circle class="player" cx="276.9" cy="467.6" r="6.5"><title>Aiden ONEILL (Australia): 29.2% walking</title></circle>
+<circle class="player" cx="278.6" cy="560.0" r="6.5"><title>Teun KOOPMEINERS (Netherlands): 29.3% walking</title></circle>
+<circle class="player" cx="281.9" cy="575.4" r="6.5"><title>Carlos HARVEY (Panama): 29.4% walking</title></circle>
+<circle class="player" cx="283.5" cy="544.6" r="6.5"><title>Petar SUCIC (Croatia): 29.4% walking</title></circle>
+<circle class="player" cx="289.5" cy="589.4" r="6.5"><title>Sebastian BERHALTER (USA): 29.6% walking</title></circle>
+<circle class="player" cx="290.7" cy="530.6" r="6.5"><title>Joe BELL (New Zealand): 29.7% walking</title></circle>
+<circle class="player" cx="294.0" cy="560.0" r="6.5"><title>Nathan SALIBA (Canada): 29.7% walking</title></circle>
+<circle class="player" cx="294.6" cy="604.8" r="6.5"><title>Stephen EUSTAQUIO (Canada): 29.8% walking</title></circle>
+<circle class="player" cx="295.0" cy="515.2" r="6.5"><title>Ivan SUNJIC (Bosnia and Herzegovina): 29.8% walking</title></circle>
+<circle class="player" cx="295.5" cy="620.2" r="6.5"><title>Ryan THOMAS (New Zealand): 29.8% walking</title></circle>
+<circle class="player" cx="296.3" cy="499.8" r="6.5"><title>Alvaro FIDALGO (Mexico): 29.8% walking</title></circle>
+<circle class="player" cx="298.7" cy="575.4" r="6.5"><title>NIZAR ALRASHDAN (Jordan): 29.9% walking</title></circle>
+<circle class="player" cx="299.6" cy="544.6" r="6.5"><title>Youri TIELEMANS (Belgium): 29.9% walking</title></circle>
+<circle class="player" cx="302.3" cy="634.2" r="6.5"><title>ASSIM MADIBO (Qatar): 30.0% walking</title></circle>
+<circle class="player" cx="302.7" cy="485.8" r="6.5"><title>Andrej KRAMARIC (Croatia): 30.0% walking</title></circle>
+<circle class="player" cx="307.5" cy="588.0" r="6.5"><title>Edgar Yoel BARCENAS (Panama): 30.2% walking</title></circle>
+<circle class="player" cx="307.9" cy="530.6" r="6.5"><title>Nathanael MBUKU (Congo DR): 30.2% walking</title></circle>
+<circle class="player" cx="308.4" cy="611.8" r="6.5"><title>Lukas PROVOD (Czechia): 30.2% walking</title></circle>
+<circle class="player" cx="308.8" cy="648.2" r="6.5"><title>Ayyoub BOUADDI (Morocco): 30.2% walking</title></circle>
+<circle class="player" cx="310.1" cy="560.0" r="6.5"><title>CUBAS (Paraguay): 30.2% walking</title></circle>
+<circle class="player" cx="310.4" cy="515.2" r="6.5"><title>Timothy WEAH (USA): 30.2% walking</title></circle>
+<circle class="player" cx="311.5" cy="498.4" r="6.5"><title>Thomas MEUNIER (Belgium): 30.3% walking</title></circle>
+<circle class="player" cx="313.5" cy="474.6" r="6.5"><title>Niko SIGUR (Canada): 30.3% walking</title></circle>
+<circle class="player" cx="314.4" cy="459.2" r="6.5"><title>ZIDANE IQBAL (Iraq): 30.4% walking</title></circle>
+<circle class="player" cx="314.6" cy="663.6" r="6.5"><title>MUSAB ALJUWAYR (Saudi Arabia): 30.4% walking</title></circle>
+<circle class="player" cx="315.6" cy="544.6" r="6.5"><title>Rayan CHERKI (France): 30.4% walking</title></circle>
+<circle class="player" cx="316.3" cy="574.0" r="6.5"><title>Kwasi SIBO (Ghana): 30.4% walking</title></circle>
+<circle class="player" cx="316.7" cy="625.8" r="6.5"><title>Mohammad GHORBANI (IR Iran): 30.4% walking</title></circle>
+<circle class="player" cx="317.9" cy="599.2" r="6.5"><title>Ismael SAIBARI (Morocco): 30.5% walking</title></circle>
+<circle class="player" cx="318.2" cy="443.8" r="6.5"><title>Brenden AARONSON (USA): 30.5% walking</title></circle>
+<circle class="player" cx="318.3" cy="679.0" r="6.5"><title>Paul WANNER (Austria): 30.5% walking</title></circle>
+<circle class="player" cx="322.2" cy="525.0" r="6.5"><title>Jose FAJARDO (Panama): 30.6% walking</title></circle>
+<circle class="player" cx="324.0" cy="508.2" r="6.5"><title>ALI AZAIZEH (Jordan): 30.7% walking</title></circle>
+<circle class="player" cx="325.0" cy="491.4" r="6.5"><title>Florian WIRTZ (Germany): 30.7% walking</title></circle>
+<circle class="player" cx="327.7" cy="560.0" r="6.5"><title>Patrik SCHICK (Czechia): 30.8% walking</title></circle>
+<circle class="player" cx="327.7" cy="585.2" r="6.5"><title>Thiago ALMADA (Argentina): 30.8% walking</title></circle>
+<circle class="player" cx="331.2" cy="544.6" r="6.5"><title>Timothy CASTAGNE (Belgium): 30.9% walking</title></circle>
+<circle class="player" cx="333.1" cy="600.6" r="6.5"><title>Edo KAYEMBE (Congo DR): 30.9% walking</title></circle>
+<circle class="player" cx="334.3" cy="616.0" r="6.5"><title>VITINHA (Portugal): 31.0% walking</title></circle>
+<circle class="player" cx="334.9" cy="631.4" r="6.5"><title>Ardon JASHARI (Switzerland): 31.0% walking</title></circle>
+<circle class="player" cx="335.9" cy="518.0" r="6.5"><title>JOAO NEVES (Portugal): 31.0% walking</title></circle>
+<circle class="player" cx="337.9" cy="572.6" r="6.5"><title>ODEH FAKHOURY (Jordan): 31.1% walking</title></circle>
+<circle class="player" cx="338.1" cy="501.2" r="6.5"><title>Elisha OWUSU (Ghana): 31.1% walking</title></circle>
+<circle class="player" cx="339.1" cy="484.4" r="6.5"><title>Miles ROBINSON (USA): 31.1% walking</title></circle>
+<circle class="player" cx="340.5" cy="646.8" r="6.5"><title>Nishan VELUPILLAY (Australia): 31.2% walking</title></circle>
+<circle class="player" cx="343.6" cy="557.2" r="6.5"><title>Hakan CALHANOGLU (Türkiye): 31.2% walking</title></circle>
+<circle class="player" cx="344.4" cy="536.2" r="6.5"><title>Nicolas RASKIN (Belgium): 31.3% walking</title></circle>
+<circle class="player" cx="344.8" cy="586.6" r="6.5"><title>HWANG Inbeom (Korea Republic): 31.3% walking</title></circle>
+<circle class="player" cx="345.1" cy="470.4" r="6.5"><title>Djibril SOW (Switzerland): 31.3% walking</title></circle>
+<circle class="player" cx="345.5" cy="662.2" r="6.5"><title>Scott McTOMINAY (Scotland): 31.3% walking</title></circle>
+<circle class="player" cx="347.1" cy="607.6" r="6.5"><title>LAROS DUARTE (Cabo Verde): 31.4% walking</title></circle>
+<circle class="player" cx="347.9" cy="623.0" r="6.5"><title>Martin EXPERIENCE (Haiti): 31.4% walking</title></circle>
+<circle class="player" cx="348.5" cy="455.0" r="6.5"><title>Jesper KARLSTROM (Sweden): 31.4% walking</title></circle>
+<circle class="player" cx="349.3" cy="677.6" r="6.5"><title>Jesse RANDALL (New Zealand): 31.4% walking</title></circle>
+<circle class="player" cx="349.8" cy="511.0" r="6.5"><title>Sergino DEST (USA): 31.4% walking</title></circle>
+<circle class="player" cx="350.3" cy="439.6" r="6.5"><title>Ricardo PEPI (USA): 31.4% walking</title></circle>
+<circle class="player" cx="350.8" cy="693.0" r="6.5"><title>Ivan BASIC (Bosnia and Herzegovina): 31.5% walking</title></circle>
+<circle class="player" cx="351.2" cy="424.2" r="6.5"><title>Brian CIPENGA (Congo DR): 31.5% walking</title></circle>
+<circle class="player" cx="351.7" cy="494.2" r="6.5"><title>Frantzdy PIERROT (Haiti): 31.5% walking</title></circle>
+<circle class="player" cx="351.8" cy="708.4" r="6.5"><title>Bazoumana TOURE (Côte d&#x27;Ivoire): 31.5% walking</title></circle>
+<circle class="player" cx="353.4" cy="569.8" r="6.5"><title>Tyler BINDON (New Zealand): 31.5% walking</title></circle>
+<circle class="player" cx="353.8" cy="638.4" r="6.5"><title>Elijah JUST (New Zealand): 31.6% walking</title></circle>
+<circle class="player" cx="354.4" cy="408.8" r="6.5"><title>Noah SADIKI (Congo DR): 31.6% walking</title></circle>
+<circle class="player" cx="356.3" cy="548.8" r="6.5"><title>Jacob ITALIANO (Australia): 31.6% walking</title></circle>
+<circle class="player" cx="358.8" cy="530.6" r="6.5"><title>Pape GUEYE (Senegal): 31.7% walking</title></circle>
+<circle class="player" cx="359.0" cy="592.2" r="6.5"><title>Dani OLMO (Spain): 31.7% walking</title></circle>
+<circle class="player" cx="361.6" cy="613.2" r="6.5"><title>Auston TRUSTY (USA): 31.8% walking</title></circle>
+<circle class="player" cx="361.7" cy="481.6" r="6.5"><title>Michael OLISE (France): 31.8% walking</title></circle>
+<circle class="player" cx="362.1" cy="652.4" r="6.5"><title>ABDULLAH ALHAMDDAN (Saudi Arabia): 31.8% walking</title></circle>
+<circle class="player" cx="366.3" cy="561.4" r="6.5"><title>Nicolas SEIWALD (Austria): 31.9% walking</title></circle>
+<circle class="player" cx="366.9" cy="578.2" r="6.5"><title>Fabian RIEDER (Switzerland): 31.9% walking</title></circle>
+<circle class="player" cx="367.2" cy="516.6" r="6.5"><title>AHMED FATHY (Qatar): 32.0% walking</title></circle>
+<circle class="player" cx="367.3" cy="501.2" r="6.5"><title>Jacob SHAFFELBURG (Canada): 32.0% walking</title></circle>
+<circle class="player" cx="368.4" cy="627.2" r="6.5"><title>Ismael GHARBI (Tunisia): 32.0% walking</title></circle>
+<circle class="player" cx="368.7" cy="467.6" r="6.5"><title>Danley JEAN JACQUES (Haiti): 32.0% walking</title></circle>
+<circle class="player" cx="370.0" cy="541.8" r="6.5"><title>Neil EL AYNAOUI (Morocco): 32.0% walking</title></circle>
+<circle class="player" cx="370.2" cy="666.4" r="6.5"><title>Thelo AASGAARD (Norway): 32.0% walking</title></circle>
+<circle class="player" cx="371.2" cy="452.2" r="6.5"><title>Caleb YIRENKYI (Ghana): 32.1% walking</title></circle>
+<circle class="player" cx="371.6" cy="681.8" r="6.5"><title>Rani KHEDIRA (Tunisia): 32.1% walking</title></circle>
+<circle class="player" cx="373.8" cy="596.4" r="6.5"><title>Salih OZCAN (Türkiye): 32.2% walking</title></circle>
+<circle class="player" cx="375.4" cy="641.2" r="6.5"><title>Seko FOFANA (Côte d&#x27;Ivoire): 32.2% walking</title></circle>
+<circle class="player" cx="380.8" cy="555.8" r="6.5"><title>HAMZA ABDELKARIM (Egypt): 32.4% walking</title></circle>
+<circle class="player" cx="381.8" cy="571.2" r="6.5"><title>MARAWAN ATTIA (Egypt): 32.4% walking</title></circle>
+<circle class="player" cx="382.8" cy="533.4" r="6.5"><title>Ermin MAHMIC (Bosnia and Herzegovina): 32.4% walking</title></circle>
+<circle class="player" cx="383.7" cy="518.0" r="6.5"><title>Azzedine OUNAHI (Morocco): 32.5% walking</title></circle>
+<circle class="player" cx="384.0" cy="609.0" r="6.5"><title>Marco PASALIC (Croatia): 32.5% walking</title></circle>
+<circle class="player" cx="385.6" cy="586.6" r="6.5"><title>Luc DE FOUGEROLLES (Canada): 32.5% walking</title></circle>
+<circle class="player" cx="387.8" cy="502.6" r="6.5"><title>Leandro TROSSARD (Belgium): 32.6% walking</title></circle>
+<circle class="player" cx="387.9" cy="624.4" r="6.5"><title>WAGNER PINA (Cabo Verde): 32.6% walking</title></circle>
+<circle class="player" cx="388.1" cy="487.2" r="6.5"><title>Jefferson LERMA (Colombia): 32.6% walking</title></circle>
+<circle class="player" cx="389.0" cy="648.2" r="6.5"><title>Armin GIGOVIC (Bosnia and Herzegovina): 32.6% walking</title></circle>
+<circle class="player" cx="390.0" cy="471.8" r="6.5"><title>Agustin CANOBBIO (Uruguay): 32.6% walking</title></circle>
+<circle class="player" cx="390.8" cy="663.6" r="6.5"><title>Pape Matar SARR (Senegal): 32.7% walking</title></circle>
+<circle class="player" cx="392.2" cy="456.4" r="6.5"><title>Fredrik AURSNES (Norway): 32.7% walking</title></circle>
+<circle class="player" cx="393.3" cy="546.0" r="6.5"><title>RUBEN NEVES (Portugal): 32.7% walking</title></circle>
+<circle class="player" cx="393.7" cy="679.0" r="6.5"><title>DAILON LIVRAMENTO (Cabo Verde): 32.8% walking</title></circle>
+<circle class="player" cx="394.6" cy="562.8" r="6.5"><title>Joe SCALLY (USA): 32.8% walking</title></circle>
+<circle class="player" cx="395.1" cy="441.0" r="6.5"><title>Franck KESSIE (Côte d&#x27;Ivoire): 32.8% walking</title></circle>
+<circle class="player" cx="395.8" cy="599.2" r="6.5"><title>Romano SCHMID (Austria): 32.8% walking</title></circle>
+<circle class="player" cx="395.9" cy="694.4" r="6.5"><title>Martin ODEGAARD (Norway): 32.8% walking</title></circle>
+<circle class="player" cx="396.5" cy="526.4" r="6.5"><title>ALI ALHAMADI (Iraq): 32.8% walking</title></circle>
+<circle class="player" cx="397.6" cy="425.6" r="6.5"><title>HELIO VARELA (Cabo Verde): 32.9% walking</title></circle>
+<circle class="player" cx="398.6" cy="578.2" r="6.5"><title>Callum McCOWATT (New Zealand): 32.9% walking</title></circle>
+<circle class="player" cx="398.7" cy="635.6" r="6.5"><title>Otabek SHUKUROV (Uzbekistan): 32.9% walking</title></circle>
+<circle class="player" cx="400.0" cy="614.6" r="6.5"><title>Maxim DE CUYPER (Belgium): 32.9% walking</title></circle>
+<circle class="player" cx="400.7" cy="511.0" r="6.5"><title>Jordan BOS (Australia): 33.0% walking</title></circle>
+<circle class="player" cx="401.3" cy="709.8" r="6.5"><title>Nicolas DE LA CRUZ (Uruguay): 33.0% walking</title></circle>
+<circle class="player" cx="402.0" cy="495.6" r="6.5"><title>MOHAMED MANAI (Qatar): 33.0% walking</title></circle>
+<circle class="player" cx="402.6" cy="410.2" r="6.5"><title>Fares CHAIBI (Algeria): 33.0% walking</title></circle>
+<circle class="player" cx="403.0" cy="480.2" r="6.5"><title>Hans VANAKEN (Belgium): 33.0% walking</title></circle>
+<circle class="player" cx="403.1" cy="725.2" r="6.5"><title>Joshua KIMMICH (Germany): 33.0% walking</title></circle>
+<circle class="player" cx="403.3" cy="653.8" r="6.5"><title>Andres CUBAS (Paraguay): 33.0% walking</title></circle>
+<circle class="player" cx="404.0" cy="394.8" r="6.5"><title>Julio ENCISO (Paraguay): 33.1% walking</title></circle>
+<circle class="player" cx="406.7" cy="464.8" r="6.5"><title>Martin BATURINA (Croatia): 33.1% walking</title></circle>
+<circle class="player" cx="407.5" cy="554.4" r="6.5"><title>ENCISO (Paraguay): 33.2% walking</title></circle>
+<circle class="player" cx="407.6" cy="539.0" r="6.5"><title>Elliot ANDERSON (England): 33.2% walking</title></circle>
+<circle class="player" cx="407.9" cy="669.2" r="6.5"><title>LEE Taeseok (Korea Republic): 33.2% walking</title></circle>
+<circle class="player" cx="411.2" cy="569.8" r="6.5"><title>Antonee ROBINSON (USA): 33.3% walking</title></circle>
+<circle class="player" cx="411.8" cy="586.6" r="6.5"><title>MAURICIO (Paraguay): 33.3% walking</title></circle>
+<circle class="player" cx="412.4" cy="523.6" r="6.5"><title>Luis ROMO (Mexico): 33.3% walking</title></circle>
+<circle class="player" cx="412.5" cy="602.0" r="6.5"><title>Oswin APPOLLIS (South Africa): 33.3% walking</title></circle>
+<circle class="player" cx="412.8" cy="623.0" r="6.5"><title>Dostonbek KHAMDAMOV (Uzbekistan): 33.3% walking</title></circle>
+<circle class="player" cx="413.2" cy="641.2" r="6.5"><title>Christian PULISIC (USA): 33.3% walking</title></circle>
+<circle class="player" cx="413.3" cy="450.8" r="6.5"><title>Daniel SVENSSON (Sweden): 33.3% walking</title></circle>
+<circle class="player" cx="413.3" cy="684.6" r="6.5"><title>Brandon MECHELE (Belgium): 33.3% walking</title></circle>
+<circle class="player" cx="413.3" cy="435.4" r="6.5"><title>Phillip MWENE (Austria): 33.3% walking</title></circle>
+<circle class="player" cx="413.5" cy="700.0" r="6.5"><title>Teboho MOKOENA (South Africa): 33.4% walking</title></circle>
+<circle class="player" cx="413.8" cy="736.4" r="6.5"><title>Jean-Ricner BELLEGARDE (Haiti): 33.4% walking</title></circle>
+<circle class="player" cx="413.9" cy="382.2" r="6.5"><title>Kenny McLEAN (Scotland): 33.4% walking</title></circle>
+<circle class="player" cx="417.5" cy="508.2" r="6.5"><title>Fabian RUIZ (Spain): 33.5% walking</title></circle>
+<circle class="player" cx="418.9" cy="492.8" r="6.5"><title>AHMED FATOUH (Egypt): 33.5% walking</title></circle>
+<circle class="player" cx="419.0" cy="477.4" r="6.5"><title>Sander BERGE (Norway): 33.5% walking</title></circle>
+<circle class="player" cx="419.7" cy="655.2" r="6.5"><title>Aziz BEHICH (Australia): 33.5% walking</title></circle>
+<circle class="player" cx="420.0" cy="421.4" r="6.5"><title>Tyler ADAMS (USA): 33.5% walking</title></circle>
+<circle class="player" cx="421.0" cy="547.4" r="6.5"><title>Sasa KALAJDZIC (Austria): 33.6% walking</title></circle>
+<circle class="player" cx="422.5" cy="712.6" r="6.5"><title>Igor MATANOVIC (Croatia): 33.6% walking</title></circle>
+<circle class="player" cx="422.8" cy="406.0" r="6.5"><title>Lukas CERV (Czechia): 33.6% walking</title></circle>
+<circle class="player" cx="423.3" cy="670.6" r="6.5"><title>Nico PAZ (Argentina): 33.6% walking</title></circle>
+<circle class="player" cx="424.5" cy="578.2" r="6.5"><title>Tajon BUCHANAN (Canada): 33.7% walking</title></circle>
+<circle class="player" cx="424.8" cy="562.8" r="6.5"><title>LEE Jaesung (Korea Republic): 33.7% walking</title></circle>
+<circle class="player" cx="425.1" cy="532.0" r="6.5"><title>KARIM BOUDIAF (Qatar): 33.7% walking</title></circle>
+<circle class="player" cx="426.4" cy="593.6" r="6.5"><title>Kaishu SANO (Japan): 33.7% walking</title></circle>
+<circle class="player" cx="426.4" cy="609.0" r="6.5"><title>Mateo KOVACIC (Croatia): 33.7% walking</title></circle>
+<circle class="player" cx="427.5" cy="627.2" r="6.5"><title>Carney CHUKWUEMEKA (Austria): 33.8% walking</title></circle>
+<circle class="player" cx="428.1" cy="464.8" r="6.5"><title>Alexis SAELEMAEKERS (Belgium): 33.8% walking</title></circle>
+<circle class="player" cx="429.6" cy="642.6" r="6.5"><title>Liberato CACACE (New Zealand): 33.8% walking</title></circle>
+<circle class="player" cx="430.5" cy="516.6" r="6.5"><title>Ramin REZAEIAN (IR Iran): 33.9% walking</title></circle>
+<circle class="player" cx="431.0" cy="449.4" r="6.5"><title>Sofyan AMRABAT (Morocco): 33.9% walking</title></circle>
+<circle class="player" cx="432.0" cy="501.2" r="6.5"><title>Esmir BAJRAKTAREVIC (Bosnia and Herzegovina): 33.9% walking</title></circle>
+<circle class="player" cx="432.1" cy="683.2" r="6.5"><title>Connor METCALFE (Australia): 33.9% walking</title></circle>
+<circle class="player" cx="432.9" cy="485.8" r="6.5"><title>MOHAMMED ABU ALSHAMAT (Saudi Arabia): 33.9% walking</title></circle>
+<circle class="player" cx="433.0" cy="434.0" r="6.5"><title>Iliman NDIAYE (Senegal): 33.9% walking</title></circle>
+<circle class="player" cx="433.6" cy="698.6" r="6.5"><title>Granit XHAKA (Switzerland): 34.0% walking</title></circle>
+<circle class="player" cx="434.8" cy="658.0" r="6.5"><title>Patrick BERG (Norway): 34.0% walking</title></circle>
+<circle class="player" cx="435.9" cy="551.6" r="6.5"><title>Vladimir COUFAL (Czechia): 34.0% walking</title></circle>
+<circle class="player" cx="437.6" cy="418.6" r="6.5"><title>WILLY SEMEDO (Cabo Verde): 34.1% walking</title></circle>
+<circle class="player" cx="438.5" cy="569.8" r="6.5"><title>Kristian THORSTVEDT (Norway): 34.1% walking</title></circle>
+<circle class="player" cx="439.0" cy="714.0" r="6.5"><title>Livano COMENENCIA (Curaçao): 34.1% walking</title></circle>
+<circle class="player" cx="439.0" cy="403.2" r="6.5"><title>Soufiane RAHIMI (Morocco): 34.1% walking</title></circle>
+<circle class="player" cx="439.3" cy="585.2" r="6.5"><title>Cristian VOLPATO (Australia): 34.1% walking</title></circle>
+<circle class="player" cx="440.2" cy="536.2" r="6.5"><title>Ibrahim MAZA (Algeria): 34.2% walking</title></circle>
+<circle class="player" cx="440.5" cy="600.6" r="6.5"><title>Daizen MAEDA (Japan): 34.2% walking</title></circle>
+<circle class="player" cx="440.6" cy="616.0" r="6.5"><title>Warren ZAIRE-EMERY (France): 34.2% walking</title></circle>
+<circle class="player" cx="440.7" cy="729.4" r="6.5"><title>Daniel MUNOZ (Colombia): 34.2% walking</title></circle>
+<circle class="player" cx="441.1" cy="387.8" r="6.5"><title>Chris RICHARDS (USA): 34.2% walking</title></circle>
+<circle class="player" cx="441.4" cy="744.8" r="6.5"><title>Malik TILLMAN (USA): 34.2% walking</title></circle>
+<circle class="player" cx="441.4" cy="473.2" r="6.5"><title>Cristian MARTINEZ (Panama): 34.2% walking</title></circle>
+<circle class="player" cx="443.0" cy="631.4" r="6.5"><title>El Hadji Malick DIOUF (Senegal): 34.2% walking</title></circle>
+<circle class="player" cx="443.8" cy="457.8" r="6.5"><title>Morgan ROGERS (England): 34.3% walking</title></circle>
+<circle class="player" cx="445.4" cy="520.8" r="6.5"><title>Amadou ONANA (Belgium): 34.3% walking</title></circle>
+<circle class="player" cx="448.0" cy="505.4" r="6.5"><title>Marko STAMENIC (New Zealand): 34.4% walking</title></circle>
+<circle class="player" cx="449.5" cy="558.6" r="6.5"><title>ALMIRON (Paraguay): 34.4% walking</title></circle>
+<circle class="player" cx="450.1" cy="490.0" r="6.5"><title>Benjamin TAHIROVIC (Bosnia and Herzegovina): 34.5% walking</title></circle>
+<circle class="player" cx="451.1" cy="645.4" r="6.5"><title>Habib DIARRA (Senegal): 34.5% walking</title></circle>
+<circle class="player" cx="451.2" cy="660.8" r="6.5"><title>KEVIN PINA (Cabo Verde): 34.5% walking</title></circle>
+<circle class="player" cx="452.3" cy="576.8" r="6.5"><title>GILSON BENCHIMOL (Cabo Verde): 34.5% walking</title></circle>
+<circle class="player" cx="453.1" cy="445.2" r="6.5"><title>FABINHO (Brazil): 34.5% walking</title></circle>
+<circle class="player" cx="453.8" cy="543.2" r="6.5"><title>Ismaila SARR (Senegal): 34.6% walking</title></circle>
+<circle class="player" cx="454.0" cy="592.2" r="6.5"><title>Idrissa Gana GUEYE (Senegal): 34.6% walking</title></circle>
+<circle class="player" cx="454.1" cy="607.6" r="6.5"><title>PAIK Seungho (Korea Republic): 34.6% walking</title></circle>
+<circle class="player" cx="454.7" cy="676.2" r="6.5"><title>Gustavo CABALLERO (Paraguay): 34.6% walking</title></circle>
+<circle class="player" cx="455.1" cy="429.8" r="6.5"><title>Shahriyar MOGHANLOO (IR Iran): 34.6% walking</title></circle>
+<circle class="player" cx="455.7" cy="467.6" r="6.5"><title>Akmal MOZGOVOY (Uzbekistan): 34.6% walking</title></circle>
+<circle class="player" cx="456.1" cy="623.0" r="6.5"><title>Matias GALARZA (Paraguay): 34.6% walking</title></circle>
+<circle class="player" cx="457.0" cy="691.6" r="6.5"><title>Jamal MUSIALA (Germany): 34.7% walking</title></circle>
+<circle class="player" cx="458.5" cy="414.4" r="6.5"><title>ALI OLWAN (Jordan): 34.7% walking</title></circle>
+<circle class="player" cx="459.0" cy="527.8" r="6.5"><title>Lucas HERRINGTON (Australia): 34.7% walking</title></circle>
+<circle class="player" cx="459.1" cy="707.0" r="6.5"><title>Johan MANZAMBI (Switzerland): 34.7% walking</title></circle>
+<circle class="player" cx="459.5" cy="399.0" r="6.5"><title>Diego GOMEZ (Paraguay): 34.7% walking</title></circle>
+<circle class="player" cx="459.9" cy="722.4" r="6.5"><title>Keito NAKAMURA (Japan): 34.7% walking</title></circle>
+<circle class="player" cx="460.4" cy="383.6" r="6.5"><title>DOUGLAS SANTOS (Brazil): 34.8% walking</title></circle>
+<circle class="player" cx="460.9" cy="737.8" r="6.5"><title>Damian BOBADILLA (Paraguay): 34.8% walking</title></circle>
+<circle class="player" cx="461.2" cy="368.2" r="6.5"><title>Julian ALVAREZ (Argentina): 34.8% walking</title></circle>
+<circle class="player" cx="461.5" cy="512.4" r="6.5"><title>Sphephelo SITHOLE (South Africa): 34.8% walking</title></circle>
+<circle class="player" cx="462.3" cy="753.2" r="6.5"><title>Jordan AYEW (Ghana): 34.8% walking</title></circle>
+<circle class="player" cx="462.6" cy="352.8" r="6.5"><title>Lawrence SHANKLAND (Scotland): 34.8% walking</title></circle>
+<circle class="player" cx="462.8" cy="481.6" r="6.5"><title>Alex FREEMAN (USA): 34.8% walking</title></circle>
+<circle class="player" cx="463.7" cy="564.2" r="6.5"><title>Mark McKENZIE (USA): 34.9% walking</title></circle>
+<circle class="player" cx="464.2" cy="497.0" r="6.5"><title>JASSEM GABER (Qatar): 34.9% walking</title></circle>
+<circle class="player" cx="465.7" cy="635.6" r="6.5"><title>Abbosbek FAYZULLAEV (Uzbekistan): 34.9% walking</title></circle>
+<circle class="player" cx="466.6" cy="582.4" r="6.5"><title>Orkun KOKCU (Türkiye): 35.0% walking</title></circle>
+<circle class="player" cx="468.9" cy="548.8" r="6.5"><title>Malo GUSTO (France): 35.0% walking</title></circle>
+<circle class="player" cx="469.7" cy="597.8" r="6.5"><title>Jaminton CAMPAZ (Colombia): 35.0% walking</title></circle>
+<circle class="player" cx="469.9" cy="613.2" r="6.5"><title>Jose CORDOBA (Panama): 35.1% walking</title></circle>
+<circle class="player" cx="470.6" cy="651.0" r="6.5"><title>Jonathan DAVID (Canada): 35.1% walking</title></circle>
+<circle class="player" cx="470.8" cy="466.2" r="6.5"><title>Houssem AOUAR (Algeria): 35.1% walking</title></circle>
+<circle class="player" cx="471.8" cy="666.4" r="6.5"><title>Manu KONE (France): 35.1% walking</title></circle>
+<circle class="player" cx="472.0" cy="450.8" r="6.5"><title>MOHANNAD ABUTAHA (Jordan): 35.1% walking</title></circle>
+<circle class="player" cx="474.8" cy="533.4" r="6.5"><title>Lucas BERGVALL (Sweden): 35.2% walking</title></circle>
+<circle class="player" cx="475.1" cy="681.8" r="6.5"><title>CASEMIRO (Brazil): 35.2% walking</title></circle>
+<circle class="player" cx="475.1" cy="435.4" r="6.5"><title>Thalente MBATHA (South Africa): 35.2% walking</title></circle>
+<circle class="player" cx="475.4" cy="697.2" r="6.5"><title>Zeki CELIK (Türkiye): 35.2% walking</title></circle>
+<circle class="player" cx="475.9" cy="518.0" r="6.5"><title>Weston McKENNIE (USA): 35.2% walking</title></circle>
+<circle class="player" cx="476.6" cy="420.0" r="6.5"><title>Pedro VITE (Ecuador): 35.3% walking</title></circle>
+<circle class="player" cx="477.5" cy="571.2" r="6.5"><title>Elye WAHI (Côte d&#x27;Ivoire): 35.3% walking</title></circle>
+<circle class="player" cx="479.7" cy="502.6" r="6.5"><title>Jorge SANCHEZ (Mexico): 35.3% walking</title></circle>
+<circle class="player" cx="480.4" cy="624.4" r="6.5"><title>Liam MILLAR (Canada): 35.4% walking</title></circle>
+<circle class="player" cx="480.6" cy="487.2" r="6.5"><title>Ismael KONE (Canada): 35.4% walking</title></circle>
+<circle class="player" cx="480.9" cy="639.8" r="6.5"><title>Gilberto MORA (Mexico): 35.4% walking</title></circle>
+<circle class="player" cx="481.2" cy="712.6" r="6.5"><title>Frenkie DE JONG (Netherlands): 35.4% walking</title></circle>
+<circle class="player" cx="481.2" cy="586.6" r="6.5"><title>GARRY RODRIGUES (Cabo Verde): 35.4% walking</title></circle>
+<circle class="player" cx="481.7" cy="404.6" r="6.5"><title>Adam HLOZEK (Czechia): 35.4% walking</title></circle>
+<circle class="player" cx="482.0" cy="728.0" r="6.5"><title>AHMED QASEM (Iraq): 35.4% walking</title></circle>
+<circle class="player" cx="483.3" cy="555.8" r="6.5"><title>EMAM ASHOUR (Egypt): 35.5% walking</title></circle>
+<circle class="player" cx="484.1" cy="603.4" r="6.5"><title>Christopher OPERI (Côte d&#x27;Ivoire): 35.5% walking</title></circle>
+<circle class="player" cx="484.5" cy="658.0" r="6.5"><title>Kai HAVERTZ (Germany): 35.5% walking</title></circle>
+<circle class="player" cx="485.0" cy="459.2" r="6.5"><title>Gustavo PUERTA (Colombia): 35.5% walking</title></circle>
+<circle class="player" cx="486.2" cy="389.2" r="6.5"><title>Ellyes SKHIRI (Tunisia): 35.5% walking</title></circle>
+<circle class="player" cx="488.1" cy="673.4" r="6.5"><title>Christ Inao OULAI (Côte d&#x27;Ivoire): 35.6% walking</title></circle>
+<circle class="player" cx="488.4" cy="540.4" r="6.5"><title>Nathaniel BROWN (Germany): 35.6% walking</title></circle>
+<circle class="player" cx="488.8" cy="443.8" r="6.5"><title>Petar MUSA (Croatia): 35.6% walking</title></circle>
+<circle class="player" cx="489.3" cy="474.6" r="6.5"><title>Enzo FERNANDEZ (Argentina): 35.6% walking</title></circle>
+<circle class="player" cx="489.8" cy="525.0" r="6.5"><title>Luca JAQUEZ (Switzerland): 35.7% walking</title></circle>
+<circle class="player" cx="490.4" cy="688.8" r="6.5"><title>Pervis ESTUPINAN (Ecuador): 35.7% walking</title></circle>
+<circle class="player" cx="490.9" cy="428.4" r="6.5"><title>Erik LIRA (Mexico): 35.7% walking</title></circle>
+<circle class="player" cx="491.1" cy="740.6" r="6.5"><title>Thapelo MASEKO (South Africa): 35.7% walking</title></circle>
+<circle class="player" cx="491.6" cy="373.8" r="6.5"><title>HAMDY FATHY (Egypt): 35.7% walking</title></circle>
+<circle class="player" cx="491.8" cy="756.0" r="6.5"><title>Desire DOUE (France): 35.7% walking</title></circle>
+<circle class="player" cx="493.2" cy="568.4" r="6.5"><title>Pavel SULC (Czechia): 35.8% walking</title></circle>
+<circle class="player" cx="493.3" cy="509.6" r="6.5"><title>Ehsan HAJISAFI (IR Iran): 35.8% walking</title></circle>
+<circle class="player" cx="493.4" cy="616.0" r="6.5"><title>Ali AHMED (Canada): 35.8% walking</title></circle>
+<circle class="player" cx="493.4" cy="358.4" r="6.5"><title>Miguel ALMIRON (Paraguay): 35.8% walking</title></circle>
+<circle class="player" cx="493.6" cy="771.4" r="6.5"><title>Alexander SORLOTH (Norway): 35.8% walking</title></circle>
+<circle class="player" cx="494.3" cy="494.2" r="6.5"><title>Tijjani REIJNDERS (Netherlands): 35.8% walking</title></circle>
+<circle class="player" cx="496.1" cy="590.8" r="6.5"><title>RAPHINHA (Brazil): 35.8% walking</title></circle>
+<circle class="player" cx="496.1" cy="631.4" r="6.5"><title>AMIR ALAMMARI (Iraq): 35.8% walking</title></circle>
+<circle class="player" cx="497.2" cy="646.8" r="6.5"><title>Felix NMECHA (Germany): 35.9% walking</title></circle>
+<circle class="player" cx="497.3" cy="702.8" r="6.5"><title>Zeki AMDOUNI (Switzerland): 35.9% walking</title></circle>
+<circle class="player" cx="498.5" cy="553.0" r="6.5"><title>Stefan POSCH (Austria): 35.9% walking</title></circle>
+<circle class="player" cx="499.3" cy="662.2" r="6.5"><title>David MOLLER WOLFE (Norway): 35.9% walking</title></circle>
+<circle class="player" cx="499.3" cy="414.4" r="6.5"><title>David RAUM (Germany): 35.9% walking</title></circle>
+<circle class="player" cx="501.8" cy="464.8" r="6.5"><title>MERCHAS DOSKI (Iraq): 36.0% walking</title></circle>
+<circle class="player" cx="502.9" cy="534.8" r="6.5"><title>Ben OLD (New Zealand): 36.0% walking</title></circle>
+<circle class="player" cx="502.9" cy="481.6" r="6.5"><title>Milad MOHAMMADI (IR Iran): 36.0% walking</title></circle>
+<circle class="player" cx="503.1" cy="449.4" r="6.5"><title>Declan RICE (England): 36.1% walking</title></circle>
+<circle class="player" cx="503.6" cy="677.6" r="6.5"><title>Carlens ARCUS (Haiti): 36.1% walking</title></circle>
+<circle class="player" cx="503.9" cy="604.8" r="6.5"><title>Ao TANAKA (Japan): 36.1% walking</title></circle>
+<circle class="player" cx="504.0" cy="716.8" r="6.5"><title>NAWAF BU WASHL (Saudi Arabia): 36.1% walking</title></circle>
+<circle class="player" cx="504.2" cy="399.0" r="6.5"><title>Mohammad MOHEBBI (IR Iran): 36.1% walking</title></circle>
+<circle class="player" cx="504.3" cy="732.2" r="6.5"><title>KARIM HAFEZ (Egypt): 36.1% walking</title></circle>
+<circle class="player" cx="504.5" cy="383.6" r="6.5"><title>Sebastian TOUNEKTI (Tunisia): 36.1% walking</title></circle>
+<circle class="player" cx="505.3" cy="578.2" r="6.5"><title>Alexis MAC ALLISTER (Argentina): 36.1% walking</title></circle>
+<circle class="player" cx="505.6" cy="519.4" r="6.5"><title>Eberechi EZE (England): 36.1% walking</title></circle>
+<circle class="player" cx="506.2" cy="434.0" r="6.5"><title>Che ADAMS (Scotland): 36.1% walking</title></circle>
+<circle class="player" cx="506.7" cy="747.6" r="6.5"><title>Gonzalo PLATA (Ecuador): 36.2% walking</title></circle>
+<circle class="player" cx="508.4" cy="504.0" r="6.5"><title>Rafik BELGHALI (Algeria): 36.2% walking</title></circle>
+<circle class="player" cx="509.7" cy="620.2" r="6.5"><title>Ritsu DOAN (Japan): 36.3% walking</title></circle>
+<circle class="player" cx="509.9" cy="691.6" r="6.5"><title>LEE Gihyuk (Korea Republic): 36.3% walking</title></circle>
+<circle class="player" cx="509.9" cy="638.4" r="6.5"><title>Giuliano SIMEONE (Argentina): 36.3% walking</title></circle>
+<circle class="player" cx="511.9" cy="561.4" r="6.5"><title>Gabriel AVALOS (Paraguay): 36.3% walking</title></circle>
+<circle class="player" cx="512.4" cy="653.8" r="6.5"><title>Xaver SCHLAGER (Austria): 36.3% walking</title></circle>
+<circle class="player" cx="513.1" cy="592.2" r="6.5"><title>Tomas HOLES (Czechia): 36.4% walking</title></circle>
+<circle class="player" cx="513.5" cy="546.0" r="6.5"><title>Marcus RASHFORD (England): 36.4% walking</title></circle>
+<circle class="player" cx="514.7" cy="420.0" r="6.5"><title>Saeid EZATOLAHI (IR Iran): 36.4% walking</title></circle>
+<circle class="player" cx="514.7" cy="371.0" r="6.5"><title>Dodi LUKEBAKIO (Belgium): 36.4% walking</title></circle>
+<circle class="player" cx="515.3" cy="760.2" r="6.5"><title>Alistair JOHNSTON (Canada): 36.4% walking</title></circle>
+<circle class="player" cx="515.9" cy="490.0" r="6.5"><title>Mathias OLIVERA (Uruguay): 36.4% walking</title></circle>
+<circle class="player" cx="516.7" cy="474.6" r="6.5"><title>Azizjon GANIEV (Uzbekistan): 36.5% walking</title></circle>
+<circle class="player" cx="517.9" cy="530.6" r="6.5"><title>NELSON SEMEDO (Portugal): 36.5% walking</title></circle>
+<circle class="player" cx="518.6" cy="459.2" r="6.5"><title>Daichi KAMADA (Japan): 36.5% walking</title></circle>
+<circle class="player" cx="518.8" cy="667.8" r="6.5"><title>Jayden ADAMS (South Africa): 36.5% walking</title></circle>
+<circle class="player" cx="519.2" cy="606.2" r="6.5"><title>JOAO FELIX (Portugal): 36.5% walking</title></circle>
+<circle class="player" cx="520.0" cy="443.8" r="6.5"><title>Elliot STROUD (Sweden): 36.6% walking</title></circle>
+<circle class="player" cx="521.3" cy="574.0" r="6.5"><title>Jaroslav ZELENY (Czechia): 36.6% walking</title></circle>
+<circle class="player" cx="522.3" cy="515.2" r="6.5"><title>Oscar BOBB (Norway): 36.6% walking</title></circle>
+<circle class="player" cx="522.6" cy="628.6" r="6.5"><title>Nicolas JACKSON (Senegal): 36.6% walking</title></circle>
+<circle class="player" cx="523.2" cy="683.2" r="6.5"><title>Deniz UNDAV (Germany): 36.7% walking</title></circle>
+<circle class="player" cx="523.4" cy="698.6" r="6.5"><title>Baris Alper YILMAZ (Türkiye): 36.7% walking</title></circle>
+<circle class="player" cx="524.0" cy="407.4" r="6.5"><title>Khojiakbar ALIJONOV (Uzbekistan): 36.7% walking</title></circle>
+<circle class="player" cx="524.4" cy="644.0" r="6.5"><title>Behruzjon KARIMOV (Uzbekistan): 36.7% walking</title></circle>
+<circle class="player" cx="524.8" cy="714.0" r="6.5"><title>Alessandro CIRCATI (Australia): 36.7% walking</title></circle>
+<circle class="player" cx="525.1" cy="392.0" r="6.5"><title>Chemsdine TALBI (Morocco): 36.7% walking</title></circle>
+<circle class="player" cx="525.2" cy="729.4" r="6.5"><title>TREZEGUET (Egypt): 36.7% walking</title></circle>
+<circle class="player" cx="526.6" cy="557.2" r="6.5"><title>Ruben PROVIDENCE (Haiti): 36.8% walking</title></circle>
+<circle class="player" cx="527.2" cy="429.8" r="6.5"><title>Oguz AYDIN (Türkiye): 36.8% walking</title></circle>
+<circle class="player" cx="527.4" cy="744.8" r="6.5"><title>Michel AEBISCHER (Switzerland): 36.8% walking</title></circle>
+<circle class="player" cx="528.8" cy="541.8" r="6.5"><title>Remo FREULER (Switzerland): 36.8% walking</title></circle>
+<circle class="player" cx="529.4" cy="588.0" r="6.5"><title>Moise BOMBITO (Canada): 36.8% walking</title></circle>
+<circle class="player" cx="531.4" cy="616.0" r="6.5"><title>Mohamed TOURE (Australia): 36.9% walking</title></circle>
+<circle class="player" cx="531.6" cy="502.6" r="6.5"><title>Juan Manuel SANABRIA (Uruguay): 36.9% walking</title></circle>
+<circle class="player" cx="531.9" cy="487.2" r="6.5"><title>Richard RIOS (Colombia): 36.9% walking</title></circle>
+<circle class="player" cx="532.2" cy="471.8" r="6.5"><title>Julian QUINONES (Mexico): 36.9% walking</title></circle>
+<circle class="player" cx="533.1" cy="526.4" r="6.5"><title>Nabil BENTALEB (Algeria): 37.0% walking</title></circle>
+<circle class="player" cx="535.0" cy="655.2" r="6.5"><title>Roberto ALVARADO (Mexico): 37.0% walking</title></circle>
+<circle class="player" cx="535.1" cy="456.4" r="6.5"><title>Piero HINCAPIE (Ecuador): 37.0% walking</title></circle>
+<circle class="player" cx="535.6" cy="670.6" r="6.5"><title>MOHANAD LASHIN (Egypt): 37.0% walking</title></circle>
+<circle class="player" cx="535.7" cy="380.8" r="6.5"><title>Arda GULER (Türkiye): 37.0% walking</title></circle>
+<circle class="player" cx="536.0" cy="569.8" r="6.5"><title>EHSAN HADDAD (Jordan): 37.0% walking</title></circle>
+<circle class="player" cx="536.6" cy="417.2" r="6.5"><title>Ladislav KREJCI (Czechia): 37.1% walking</title></circle>
+<circle class="player" cx="536.7" cy="690.2" r="6.5"><title>FRANCISCO CONCEICAO (Portugal): 37.1% walking</title></circle>
+<circle class="player" cx="537.0" cy="634.2" r="6.5"><title>Yan VALERY (Tunisia): 37.1% walking</title></circle>
+<circle class="player" cx="537.6" cy="602.0" r="6.5"><title>Folarin BALOGUN (USA): 37.1% walking</title></circle>
+<circle class="player" cx="537.7" cy="441.0" r="6.5"><title>Moises CAICEDO (Ecuador): 37.1% walking</title></circle>
+<circle class="player" cx="538.3" cy="705.6" r="6.5"><title>SULTAN ALBRAKE (Qatar): 37.1% walking</title></circle>
+<circle class="player" cx="538.4" cy="401.8" r="6.5"><title>Facundo MEDINA (Argentina): 37.1% walking</title></circle>
+<circle class="player" cx="538.5" cy="721.0" r="6.5"><title>DEROY DUARTE (Cabo Verde): 37.1% walking</title></circle>
+<circle class="player" cx="538.8" cy="365.4" r="6.5"><title>ISSA LAYE (Qatar): 37.1% walking</title></circle>
+<circle class="player" cx="538.9" cy="756.0" r="6.5"><title>Konrad LAIMER (Austria): 37.1% walking</title></circle>
+<circle class="player" cx="539.6" cy="350.0" r="6.5"><title>Manuel UGARTE (Uruguay): 37.2% walking</title></circle>
+<circle class="player" cx="540.2" cy="736.4" r="6.5"><title>Ferdi KADIOGLU (Türkiye): 37.2% walking</title></circle>
+<circle class="player" cx="540.9" cy="551.6" r="6.5"><title>Gessime YASSINE (Morocco): 37.2% walking</title></circle>
+<circle class="player" cx="541.0" cy="771.4" r="6.5"><title>Mert MULDUR (Türkiye): 37.2% walking</title></circle>
+<circle class="player" cx="541.1" cy="334.6" r="6.5"><title>Ante BUDIMIR (Croatia): 37.2% walking</title></circle>
+<circle class="player" cx="542.3" cy="513.8" r="6.5"><title>Amar MEMIC (Bosnia and Herzegovina): 37.2% walking</title></circle>
+<circle class="player" cx="542.4" cy="786.8" r="6.5"><title>Khuliso MUDAU (South Africa): 37.2% walking</title></circle>
+<circle class="player" cx="542.5" cy="319.2" r="6.5"><title>Hannibal MEJBRI (Tunisia): 37.2% walking</title></circle>
+<circle class="player" cx="542.6" cy="802.2" r="6.5"><title>Aurelien TCHOUAMENI (France): 37.2% walking</title></circle>
+<circle class="player" cx="542.8" cy="303.8" r="6.5"><title>Tani OLUWASEYI (Canada): 37.2% walking</title></circle>
+<circle class="player" cx="545.8" cy="582.4" r="6.5"><title>Jakhongir UROZOV (Uzbekistan): 37.3% walking</title></circle>
+<circle class="player" cx="546.9" cy="537.6" r="6.5"><title>Josip SUTALO (Croatia): 37.4% walking</title></circle>
+<circle class="player" cx="547.9" cy="613.2" r="6.5"><title>SEOL Youngwoo (Korea Republic): 37.4% walking</title></circle>
+<circle class="player" cx="548.1" cy="498.4" r="6.5"><title>Nico SCHLOTTERBECK (Germany): 37.4% walking</title></circle>
+<circle class="player" cx="548.4" cy="483.0" r="6.5"><title>Arthur THEATE (Belgium): 37.4% walking</title></circle>
+<circle class="player" cx="548.8" cy="644.0" r="6.5"><title>JAMIRO MONTEIRO (Cabo Verde): 37.4% walking</title></circle>
+<circle class="player" cx="549.6" cy="467.6" r="6.5"><title>Florian GRILLITSCH (Austria): 37.5% walking</title></circle>
+<circle class="player" cx="549.9" cy="659.4" r="6.5"><title>NUNO DA COSTA (Cabo Verde): 37.5% walking</title></circle>
+<circle class="player" cx="550.7" cy="564.2" r="6.5"><title>Thomas PARTEY (Ghana): 37.5% walking</title></circle>
+<circle class="player" cx="550.7" cy="452.2" r="6.5"><title>Stepan CHALOUPEK (Czechia): 37.5% walking</title></circle>
+<circle class="player" cx="550.9" cy="674.8" r="6.5"><title>Nikola VLASIC (Croatia): 37.5% walking</title></circle>
+<circle class="player" cx="551.7" cy="628.6" r="6.5"><title>Silvan WIDMER (Switzerland): 37.5% walking</title></circle>
+<circle class="player" cx="551.8" cy="596.4" r="6.5"><title>Abdul FATAWU (Ghana): 37.5% walking</title></circle>
+<circle class="player" cx="553.0" cy="436.8" r="6.5"><title>Brian GUTIERREZ (Mexico): 37.6% walking</title></circle>
+<circle class="player" cx="553.5" cy="690.2" r="6.5"><title>Ayase UEDA (Japan): 37.6% walking</title></circle>
+<circle class="player" cx="553.5" cy="421.4" r="6.5"><title>Finn SURMAN (New Zealand): 37.6% walking</title></circle>
+<circle class="player" cx="553.8" cy="705.6" r="6.5"><title>Gustaf LAGERBIELKE (Sweden): 37.6% walking</title></circle>
+<circle class="player" cx="553.8" cy="406.0" r="6.5"><title>Jonathan TAH (Germany): 37.6% walking</title></circle>
+<circle class="player" cx="553.9" cy="721.0" r="6.5"><title>Mehdi TAREMI (IR Iran): 37.6% walking</title></circle>
+<circle class="player" cx="554.3" cy="523.6" r="6.5"><title>Mario PASALIC (Croatia): 37.6% walking</title></circle>
+<circle class="player" cx="555.8" cy="390.6" r="6.5"><title>Leroy SANE (Germany): 37.6% walking</title></circle>
+<circle class="player" cx="556.5" cy="736.4" r="6.5"><title>Junya ITO (Japan): 37.7% walking</title></circle>
+<circle class="player" cx="557.3" cy="550.2" r="6.5"><title>Guillermo MARTINEZ (Mexico): 37.7% walking</title></circle>
+<circle class="player" cx="557.5" cy="375.2" r="6.5"><title>Lautaro MARTINEZ (Argentina): 37.7% walking</title></circle>
+<circle class="player" cx="558.1" cy="751.8" r="6.5"><title>GABRIEL MARTINELLI (Brazil): 37.7% walking</title></circle>
+<circle class="player" cx="558.5" cy="359.8" r="6.5"><title>Takehiro TOMIYASU (Japan): 37.7% walking</title></circle>
+<circle class="player" cx="558.6" cy="767.2" r="6.5"><title>Alexander BERNHARDSSON (Sweden): 37.7% walking</title></circle>
+<circle class="player" cx="559.1" cy="344.4" r="6.5"><title>BRUNO FERNANDES (Portugal): 37.7% walking</title></circle>
+<circle class="player" cx="559.1" cy="782.6" r="6.5"><title>Jules KOUNDE (France): 37.7% walking</title></circle>
+<circle class="player" cx="560.0" cy="508.2" r="6.5"><title>Yunus AKGUN (Türkiye): 37.8% walking</title></circle>
+<circle class="player" cx="561.5" cy="575.4" r="6.5"><title>Torbjorn HEGGEM (Norway): 37.8% walking</title></circle>
+<circle class="player" cx="561.6" cy="491.4" r="6.5"><title>Andres ANDRADE (Panama): 37.8% walking</title></circle>
+<circle class="player" cx="562.2" cy="607.6" r="6.5"><title>HOMAM AHMED (Qatar): 37.8% walking</title></circle>
+<circle class="player" cx="562.5" cy="476.0" r="6.5"><title>Ibrahim SANGARE (Côte d&#x27;Ivoire): 37.8% walking</title></circle>
+<circle class="player" cx="562.7" cy="651.0" r="6.5"><title>Edson ALVAREZ (Mexico): 37.8% walking</title></circle>
+<circle class="player" cx="563.4" cy="536.2" r="6.5"><title>Krepin DIATTA (Senegal): 37.9% walking</title></circle>
+<circle class="player" cx="564.0" cy="460.6" r="6.5"><title>FERAS ALBRIKAN (Saudi Arabia): 37.9% walking</title></circle>
+<circle class="player" cx="565.0" cy="666.4" r="6.5"><title>Sherel FLORANUS (Curaçao): 37.9% walking</title></circle>
+<circle class="player" cx="565.5" cy="635.6" r="6.5"><title>Philipp LIENHART (Austria): 37.9% walking</title></circle>
+<circle class="player" cx="565.5" cy="330.4" r="6.5"><title>ZAID TAHSEEN (Iraq): 37.9% walking</title></circle>
+<circle class="player" cx="566.4" cy="590.8" r="6.5"><title>Nico WILLIAMS (Spain): 38.0% walking</title></circle>
+<circle class="player" cx="566.9" cy="445.2" r="6.5"><title>Luka MODRIC (Croatia): 38.0% walking</title></circle>
+<circle class="player" cx="567.9" cy="561.4" r="6.5"><title>Guillermo VARELA (Uruguay): 38.0% walking</title></circle>
+<circle class="player" cx="568.3" cy="681.8" r="6.5"><title>Marvin SENAYA (Ghana): 38.0% walking</title></circle>
+<circle class="player" cx="569.2" cy="429.8" r="6.5"><title>David ALABA (Austria): 38.0% walking</title></circle>
+<circle class="player" cx="569.3" cy="520.8" r="6.5"><title>Amar DEDIC (Bosnia and Herzegovina): 38.0% walking</title></circle>
+<circle class="player" cx="569.9" cy="697.2" r="6.5"><title>Marcos SENESI (Argentina): 38.1% walking</title></circle>
+<circle class="player" cx="570.0" cy="414.4" r="6.5"><title>Cesar BLACKMAN (Panama): 38.1% walking</title></circle>
+<circle class="player" cx="570.2" cy="712.6" r="6.5"><title>Hannes DELCROIX (Haiti): 38.1% walking</title></circle>
+<circle class="player" cx="570.6" cy="399.0" r="6.5"><title>Jaouen HADJAM (Algeria): 38.1% walking</title></circle>
+<circle class="player" cx="570.7" cy="620.2" r="6.5"><title>HWANG Heechan (Korea Republic): 38.1% walking</title></circle>
+<circle class="player" cx="570.9" cy="728.0" r="6.5"><title>Yasin AYARI (Sweden): 38.1% walking</title></circle>
+<circle class="player" cx="571.1" cy="383.6" r="6.5"><title>Gonzalo MONTIEL (Argentina): 38.1% walking</title></circle>
+<circle class="player" cx="572.2" cy="743.4" r="6.5"><title>Tim PAYNE (New Zealand): 38.1% walking</title></circle>
+<circle class="player" cx="573.7" cy="501.2" r="6.5"><title>Amir MURILLO (Panama): 38.2% walking</title></circle>
+<circle class="player" cx="574.7" cy="547.4" r="6.5"><title>Guela DOUE (Côte d&#x27;Ivoire): 38.2% walking</title></circle>
+<circle class="player" cx="575.0" cy="368.2" r="6.5"><title>Angelo PRECIADO (Ecuador): 38.2% walking</title></circle>
+<circle class="player" cx="575.2" cy="484.4" r="6.5"><title>Exequiel PALACIOS (Argentina): 38.2% walking</title></circle>
+<circle class="player" cx="575.8" cy="758.8" r="6.5"><title>Wilson ISIDOR (Haiti): 38.2% walking</title></circle>
+<circle class="player" cx="575.9" cy="352.8" r="6.5"><title>Riyad MAHREZ (Algeria): 38.2% walking</title></circle>
+<circle class="player" cx="578.2" cy="572.6" r="6.5"><title>Crysencio SUMMERVILLE (Netherlands): 38.3% walking</title></circle>
+<circle class="player" cx="579.1" cy="599.2" r="6.5"><title>HASSAN ALTAMBAKTI (Saudi Arabia): 38.3% walking</title></circle>
+<circle class="player" cx="579.2" cy="642.6" r="6.5"><title>Gabriel GUDMUNDSSON (Sweden): 38.3% walking</title></circle>
+<circle class="player" cx="580.4" cy="532.0" r="6.5"><title>Andreas SCHJELDERUP (Norway): 38.4% walking</title></circle>
+<circle class="player" cx="580.5" cy="469.0" r="6.5"><title>Sherzod NASRULLAEV (Uzbekistan): 38.4% walking</title></circle>
+<circle class="player" cx="580.6" cy="658.0" r="6.5"><title>Charles DE KETELAERE (Belgium): 38.4% walking</title></circle>
+<circle class="player" cx="582.5" cy="453.6" r="6.5"><title>SIDNY LOPES CABRAL (Cabo Verde): 38.4% walking</title></circle>
+<circle class="player" cx="582.9" cy="513.8" r="6.5"><title>Miro MUHEIM (Switzerland): 38.5% walking</title></circle>
+<circle class="player" cx="583.1" cy="673.4" r="6.5"><title>LUCAS PAQUETA (Brazil): 38.5% walking</title></circle>
+<circle class="player" cx="583.1" cy="438.2" r="6.5"><title>LEE Hanbeom (Korea Republic): 38.5% walking</title></circle>
+<circle class="player" cx="585.8" cy="558.6" r="6.5"><title>Ange-Yoan BONNY (Côte d&#x27;Ivoire): 38.5% walking</title></circle>
+<circle class="player" cx="586.1" cy="613.2" r="6.5"><title>Nestory IRANKUNDA (Australia): 38.6% walking</title></circle>
+<circle class="player" cx="586.9" cy="585.2" r="6.5"><title>Juergen LOCADIA (Curaçao): 38.6% walking</title></circle>
+<circle class="player" cx="589.3" cy="499.8" r="6.5"><title>Aubrey MODIBA (South Africa): 38.6% walking</title></circle>
+<circle class="player" cx="589.6" cy="628.6" r="6.5"><title>David DOUDERA (Czechia): 38.7% walking</title></circle>
+<circle class="player" cx="590.1" cy="687.4" r="6.5"><title>MOTEB ALHARBI (Saudi Arabia): 38.7% walking</title></circle>
+<circle class="player" cx="590.3" cy="481.6" r="6.5"><title>Nico ELVEDI (Switzerland): 38.7% walking</title></circle>
+<circle class="player" cx="590.7" cy="424.2" r="6.5"><title>SAUD ABDULHAMID (Saudi Arabia): 38.7% walking</title></circle>
+<circle class="player" cx="591.3" cy="543.2" r="6.5"><title>Nico GONZALEZ (Argentina): 38.7% walking</title></circle>
+<circle class="player" cx="592.2" cy="702.8" r="6.5"><title>Nico OREILLY (England): 38.7% walking</title></circle>
+<circle class="player" cx="593.0" cy="408.8" r="6.5"><title>Leandro BACUNA (Curaçao): 38.8% walking</title></circle>
+<circle class="player" cx="593.2" cy="718.2" r="6.5"><title>HUSAM ABUDAHAB (Jordan): 38.8% walking</title></circle>
+<circle class="player" cx="594.5" cy="571.2" r="6.5"><title>Michael GREGORITSCH (Austria): 38.8% walking</title></circle>
+<circle class="player" cx="594.5" cy="525.0" r="6.5"><title>Hazem MASTOURI (Tunisia): 38.8% walking</title></circle>
+<circle class="player" cx="595.2" cy="599.2" r="6.5"><title>SALEM ALDAWSARI (Saudi Arabia): 38.8% walking</title></circle>
+<circle class="player" cx="596.5" cy="642.6" r="6.5"><title>Isak HIEN (Sweden): 38.9% walking</title></circle>
+<circle class="player" cx="597.4" cy="467.6" r="6.5"><title>IBRAHIM BAYESH (Iraq): 38.9% walking</title></circle>
+<circle class="player" cx="597.7" cy="658.0" r="6.5"><title>JOAO CANCELO (Portugal): 38.9% walking</title></circle>
+<circle class="player" cx="597.9" cy="452.2" r="6.5"><title>EDMILSON JUNIOR (Qatar): 38.9% walking</title></circle>
+<circle class="player" cx="598.1" cy="393.4" r="6.5"><title>Ime OKON (South Africa): 38.9% walking</title></circle>
+<circle class="player" cx="598.5" cy="673.4" r="6.5"><title>Jose Luis RODRIGUEZ (Panama): 38.9% walking</title></circle>
+<circle class="player" cx="598.7" cy="733.6" r="6.5"><title>Kevin RODRIGUEZ (Ecuador): 38.9% walking</title></circle>
+<circle class="player" cx="599.4" cy="436.8" r="6.5"><title>Ernest NUAMAH (Ghana): 39.0% walking</title></circle>
+<circle class="player" cx="599.5" cy="378.0" r="6.5"><title>Montassar TALBI (Tunisia): 39.0% walking</title></circle>
+<circle class="player" cx="599.7" cy="749.0" r="6.5"><title>Jorge GUTIERREZ (Panama): 39.0% walking</title></circle>
+<circle class="player" cx="599.7" cy="362.6" r="6.5"><title>Johan VASQUEZ (Mexico): 39.0% walking</title></circle>
+<circle class="player" cx="600.0" cy="764.4" r="6.5"><title>Israel REYES (Mexico): 39.0% walking</title></circle>
+<circle class="player" cx="600.9" cy="555.8" r="6.5"><title>Josip STANISIC (Croatia): 39.0% walking</title></circle>
+<circle class="player" cx="601.5" cy="511.0" r="6.5"><title>Alex BAENA (Spain): 39.0% walking</title></circle>
+<circle class="player" cx="603.3" cy="583.8" r="6.5"><title>Nikola KATIC (Bosnia and Herzegovina): 39.1% walking</title></circle>
+<circle class="player" cx="603.4" cy="613.2" r="6.5"><title>RYAN MENDES (Cabo Verde): 39.1% walking</title></circle>
+<circle class="player" cx="604.7" cy="495.6" r="6.5"><title>John YEBOAH (Ecuador): 39.1% walking</title></circle>
+<circle class="player" cx="606.3" cy="540.4" r="6.5"><title>Anis HADJ MOUSSA (Algeria): 39.2% walking</title></circle>
+<circle class="player" cx="607.0" cy="628.6" r="6.5"><title>Louicius DEEDSON (Haiti): 39.2% walking</title></circle>
+<circle class="player" cx="609.0" cy="480.2" r="6.5"><title>Rustam ASHURMATOV (Uzbekistan): 39.2% walking</title></circle>
+<circle class="player" cx="609.2" cy="684.6" r="6.5"><title>Maxi ARAUJO (Uruguay): 39.2% walking</title></circle>
+<circle class="player" cx="612.4" cy="567.0" r="6.5"><title>Federico VALVERDE (Uruguay): 39.3% walking</title></circle>
+<circle class="player" cx="612.7" cy="526.4" r="6.5"><title>YASSER IBRAHIM (Egypt): 39.4% walking</title></circle>
+<circle class="player" cx="614.4" cy="595.0" r="6.5"><title>Moussa NIAKHATE (Senegal): 39.4% walking</title></circle>
+<circle class="player" cx="615.6" cy="641.2" r="6.5"><title>Ayumu SEKO (Japan): 39.4% walking</title></circle>
+<circle class="player" cx="616.1" cy="506.8" r="6.5"><title>Julian RYERSON (Norway): 39.5% walking</title></circle>
+<circle class="player" cx="616.6" cy="551.6" r="6.5"><title>HAISSEM HASSAN (Egypt): 39.5% walking</title></circle>
+<circle class="player" cx="617.3" cy="466.2" r="6.5"><title>Evidence MAKGOPA (South Africa): 39.5% walking</title></circle>
+<circle class="player" cx="618.2" cy="617.4" r="6.5"><title>Jiovany RAMOS (Panama): 39.5% walking</title></circle>
+<circle class="player" cx="618.2" cy="656.6" r="6.5"><title>Santiago GIMENEZ (Mexico): 39.5% walking</title></circle>
+<circle class="player" cx="618.9" cy="450.8" r="6.5"><title>Ismail YUKSEK (Türkiye): 39.5% walking</title></circle>
+<circle class="player" cx="619.4" cy="491.4" r="6.5"><title>Juninho BACUNA (Curaçao): 39.6% walking</title></circle>
+<circle class="player" cx="619.5" cy="672.0" r="6.5"><title>Kieran TIERNEY (Scotland): 39.6% walking</title></circle>
+<circle class="player" cx="620.0" cy="435.4" r="6.5"><title>Aaron WAN-BISSAKA (Congo DR): 39.6% walking</title></circle>
+<circle class="player" cx="621.9" cy="579.6" r="6.5"><title>Yukinari SUGAWARA (Japan): 39.6% walking</title></circle>
+<circle class="player" cx="622.9" cy="691.6" r="6.5"><title>Nicolas PEPE (Côte d&#x27;Ivoire): 39.7% walking</title></circle>
+<circle class="player" cx="623.3" cy="537.6" r="6.5"><title>Jean-Kevin DUVERNE (Haiti): 39.7% walking</title></circle>
+<circle class="player" cx="623.5" cy="420.0" r="6.5"><title>Robin HRANAC (Czechia): 39.7% walking</title></circle>
+<circle class="player" cx="623.8" cy="707.0" r="6.5"><title>Ousmane DEMBELE (France): 39.7% walking</title></circle>
+<circle class="player" cx="624.9" cy="404.6" r="6.5"><title>Nathan AKE (Netherlands): 39.7% walking</title></circle>
+<circle class="player" cx="625.6" cy="722.4" r="6.5"><title>Dan NDOYE (Switzerland): 39.7% walking</title></circle>
+<circle class="player" cx="625.7" cy="389.2" r="6.5"><title>JOAO PAULO (Cabo Verde): 39.7% walking</title></circle>
+<circle class="player" cx="626.0" cy="737.8" r="6.5"><title>Bukayo SAKA (England): 39.8% walking</title></circle>
+<circle class="player" cx="626.2" cy="373.8" r="6.5"><title>Richie LARYEA (Canada): 39.8% walking</title></circle>
+<circle class="player" cx="629.2" cy="561.4" r="6.5"><title>Tarik MUHAREMOVIC (Bosnia and Herzegovina): 39.9% walking</title></circle>
+<circle class="player" cx="630.6" cy="592.2" r="6.5"><title>SON Heungmin (Korea Republic): 39.9% walking</title></circle>
+<circle class="player" cx="631.8" cy="525.0" r="6.5"><title>HUSSEIN ALI (Iraq): 39.9% walking</title></circle>
+<circle class="player" cx="632.1" cy="607.6" r="6.5"><title>Adrien RABIOT (France): 39.9% walking</title></circle>
+<circle class="player" cx="632.7" cy="509.6" r="6.5"><title>Omar REKIK (Tunisia): 40.0% walking</title></circle>
+<circle class="player" cx="633.5" cy="623.0" r="6.5"><title>KIM Minjae (Korea Republic): 40.0% walking</title></circle>
+<circle class="player" cx="634.0" cy="487.2" r="6.5"><title>Amad DIALLO (Côte d&#x27;Ivoire): 40.0% walking</title></circle>
+<circle class="player" cx="635.4" cy="547.4" r="6.5"><title>Sadio MANE (Senegal): 40.0% walking</title></circle>
+<circle class="player" cx="635.7" cy="638.4" r="6.5"><title>RAMY RABIA (Egypt): 40.0% walking</title></circle>
+<circle class="player" cx="636.6" cy="575.4" r="6.5"><title>Derek CORNELIUS (Canada): 40.1% walking</title></circle>
+<circle class="player" cx="636.7" cy="471.8" r="6.5"><title>Ben GANNON-DOAK (Scotland): 40.1% walking</title></circle>
+<circle class="player" cx="636.9" cy="653.8" r="6.5"><title>Ibrahim MBAYE (Senegal): 40.1% walking</title></circle>
+<circle class="player" cx="637.5" cy="456.4" r="6.5"><title>Ryan GRAVENBERCH (Netherlands): 40.1% walking</title></circle>
+<circle class="player" cx="638.0" cy="669.2" r="6.5"><title>Marc GUEHI (England): 40.1% walking</title></circle>
+<circle class="player" cx="639.1" cy="441.0" r="6.5"><title>Nilson ANGULO (Ecuador): 40.2% walking</title></circle>
+<circle class="player" cx="639.5" cy="684.6" r="6.5"><title>Kerim ALAJBEGOVIC (Bosnia and Herzegovina): 40.2% walking</title></circle>
+<circle class="player" cx="640.9" cy="425.6" r="6.5"><title>RAYAN (Brazil): 40.2% walking</title></circle>
+<circle class="player" cx="641.5" cy="700.0" r="6.5"><title>Juan Jose CACERES (Paraguay): 40.2% walking</title></circle>
+<circle class="player" cx="642.9" cy="410.2" r="6.5"><title>RUBEN DIAS (Portugal): 40.3% walking</title></circle>
+<circle class="player" cx="643.2" cy="715.4" r="6.5"><title>Nkosinathi SIBISI (South Africa): 40.3% walking</title></circle>
+<circle class="player" cx="643.6" cy="394.8" r="6.5"><title>Marc CUCURELLA (Spain): 40.3% walking</title></circle>
+<circle class="player" cx="644.1" cy="534.8" r="6.5"><title>Michael BOXALL (New Zealand): 40.3% walking</title></circle>
+<circle class="player" cx="644.2" cy="730.8" r="6.5"><title>Leo OSTIGARD (Norway): 40.3% walking</title></circle>
+<circle class="player" cx="644.5" cy="560.0" r="6.5"><title>Kamaldeen SULEMANA (Ghana): 40.3% walking</title></circle>
+<circle class="player" cx="644.9" cy="597.8" r="6.5"><title>MOUSA ALTAMARI (Jordan): 40.3% walking</title></circle>
+<circle class="player" cx="645.0" cy="499.8" r="6.5"><title>Antonio NUSA (Norway): 40.3% walking</title></circle>
+<circle class="player" cx="645.1" cy="379.4" r="6.5"><title>Eren ELMALI (Türkiye): 40.3% walking</title></circle>
+<circle class="player" cx="645.6" cy="518.0" r="6.5"><title>Harry SOUTTAR (Australia): 40.3% walking</title></circle>
+<circle class="player" cx="647.1" cy="613.2" r="6.5"><title>Theo HERNANDEZ (France): 40.4% walking</title></circle>
+<circle class="player" cx="647.6" cy="746.2" r="6.5"><title>Ricardo ADE (Haiti): 40.4% walking</title></circle>
+<circle class="player" cx="649.4" cy="628.6" r="6.5"><title>Marcus HOLMGREN PEDERSEN (Norway): 40.5% walking</title></circle>
+<circle class="player" cx="650.5" cy="582.4" r="6.5"><title>OH Hyeongyu (Korea Republic): 40.5% walking</title></circle>
+<circle class="player" cx="650.6" cy="484.4" r="6.5"><title>Jonas ADJETEY (Ghana): 40.5% walking</title></circle>
+<circle class="player" cx="650.9" cy="644.0" r="6.5"><title>Chadi RIAD (Morocco): 40.5% walking</title></circle>
+<circle class="player" cx="651.1" cy="466.2" r="6.5"><title>ABDALLAH NASIB (Jordan): 40.5% walking</title></circle>
+<circle class="player" cx="652.0" cy="659.4" r="6.5"><title>Jack HENDRY (Scotland): 40.5% walking</title></circle>
+<circle class="player" cx="652.7" cy="450.8" r="6.5"><title>Josko GVARDIOL (Croatia): 40.6% walking</title></circle>
+<circle class="player" cx="656.7" cy="550.2" r="6.5"><title>Yan DIOMANDE (Côte d&#x27;Ivoire): 40.7% walking</title></circle>
+<circle class="player" cx="657.8" cy="568.4" r="6.5"><title>Chris WOOD (New Zealand): 40.7% walking</title></circle>
+<circle class="player" cx="659.8" cy="534.8" r="6.5"><title>Amine GOUIRI (Algeria): 40.8% walking</title></circle>
+<circle class="player" cx="660.2" cy="595.0" r="6.5"><title>Ali ABDI (Tunisia): 40.8% walking</title></circle>
+<circle class="player" cx="660.2" cy="512.4" r="6.5"><title>Alan FRANCO (Ecuador): 40.8% walking</title></circle>
+<circle class="player" cx="660.7" cy="497.0" r="6.5"><title>Rayan AIT-NOURI (Algeria): 40.8% walking</title></circle>
+<circle class="player" cx="660.7" cy="672.0" r="6.5"><title>Kou ITAKURA (Japan): 40.8% walking</title></circle>
+<circle class="player" cx="661.6" cy="618.8" r="6.5"><title>Nathan NGOY (Belgium): 40.8% walking</title></circle>
+<circle class="player" cx="661.8" cy="438.2" r="6.5"><title>STEVEN MOREIRA (Cabo Verde): 40.8% walking</title></circle>
+<circle class="player" cx="662.4" cy="687.4" r="6.5"><title>TOMAS ARAUJO (Portugal): 40.9% walking</title></circle>
+<circle class="player" cx="663.2" cy="476.0" r="6.5"><title>Leandro PAREDES (Argentina): 40.9% walking</title></circle>
+<circle class="player" cx="663.4" cy="422.8" r="6.5"><title>Marcel SABITZER (Austria): 40.9% walking</title></circle>
+<circle class="player" cx="664.2" cy="634.2" r="6.5"><title>Mikel OYARZABAL (Spain): 40.9% walking</title></circle>
+<circle class="player" cx="664.7" cy="651.0" r="6.5"><title>Wilfried SINGO (Côte d&#x27;Ivoire): 40.9% walking</title></circle>
+<circle class="player" cx="665.0" cy="702.8" r="6.5"><title>Jarell QUANSAH (England): 40.9% walking</title></circle>
+<circle class="player" cx="665.8" cy="460.6" r="6.5"><title>Cameron BURGESS (Australia): 41.0% walking</title></circle>
+<circle class="player" cx="666.1" cy="407.4" r="6.5"><title>Tsuyoshi WATANABE (Japan): 41.0% walking</title></circle>
+<circle class="player" cx="668.3" cy="579.6" r="6.5"><title>Cody GAKPO (Netherlands): 41.0% walking</title></circle>
+<circle class="player" cx="669.6" cy="558.6" r="6.5"><title>MOHAMED HANY (Egypt): 41.1% walking</title></circle>
+<circle class="player" cx="671.7" cy="525.0" r="6.5"><title>Deveron FONVILLE (Curaçao): 41.1% walking</title></circle>
+<circle class="player" cx="672.1" cy="604.8" r="6.5"><title>Jesus GALLARDO (Mexico): 41.1% walking</title></circle>
+<circle class="player" cx="673.0" cy="543.2" r="6.5"><title>Ali NEMATI (IR Iran): 41.2% walking</title></circle>
+<circle class="player" cx="673.7" cy="505.4" r="6.5"><title>Ozan KABAK (Türkiye): 41.2% walking</title></circle>
+<circle class="player" cx="673.8" cy="488.6" r="6.5"><title>Darwin NUNEZ (Uruguay): 41.2% walking</title></circle>
+<circle class="player" cx="675.0" cy="662.2" r="6.5"><title>Joshua BRENET (Curaçao): 41.2% walking</title></circle>
+<circle class="player" cx="675.2" cy="448.0" r="6.5"><title>Nathan PATTERSON (Scotland): 41.2% walking</title></circle>
+<circle class="player" cx="677.7" cy="620.2" r="6.5"><title>Marcos LLORENTE (Spain): 41.3% walking</title></circle>
+<circle class="player" cx="677.9" cy="641.2" r="6.5"><title>MARQUINHOS (Brazil): 41.3% walking</title></circle>
+<circle class="player" cx="679.8" cy="590.8" r="6.5"><title>Juan QUINTERO (Colombia): 41.4% walking</title></circle>
+<circle class="player" cx="683.0" cy="567.0" r="6.5"><title>PICO LOPES (Cabo Verde): 41.5% walking</title></circle>
+<circle class="player" cx="683.5" cy="476.0" r="6.5"><title>Josue CASIMIR (Haiti): 41.5% walking</title></circle>
+<circle class="player" cx="685.6" cy="533.4" r="6.5"><title>DANILO (Brazil): 41.6% walking</title></circle>
+<circle class="player" cx="685.9" cy="551.6" r="6.5"><title>Shogo TANIGUCHI (Japan): 41.6% walking</title></circle>
+<circle class="player" cx="686.0" cy="518.0" r="6.5"><title>Sead KOLASINAC (Bosnia and Herzegovina): 41.6% walking</title></circle>
+<circle class="player" cx="687.3" cy="606.2" r="6.5"><title>AYOUB ALOUI (Qatar): 41.6% walking</title></circle>
+<circle class="player" cx="687.4" cy="498.4" r="6.5"><title>Denis ZAKARIA (Switzerland): 41.6% walking</title></circle>
+<circle class="player" cx="688.3" cy="652.4" r="6.5"><title>Nicolas OTAMENDI (Argentina): 41.6% walking</title></circle>
+<circle class="player" cx="688.9" cy="460.6" r="6.5"><title>Jan Paul VAN HECKE (Netherlands): 41.7% walking</title></circle>
+<circle class="player" cx="689.1" cy="669.2" r="6.5"><title>Ermedin DEMIROVIC (Bosnia and Herzegovina): 41.7% walking</title></circle>
+<circle class="player" cx="689.9" cy="630.0" r="6.5"><title>FRANS PUTROS (Iraq): 41.7% walking</title></circle>
+<circle class="player" cx="692.3" cy="579.6" r="6.5"><title>Iqraam RAYNERS (South Africa): 41.8% walking</title></circle>
+<circle class="player" cx="692.3" cy="445.2" r="6.5"><title>Leon GORETZKA (Germany): 41.8% walking</title></circle>
+<circle class="player" cx="693.0" cy="684.6" r="6.5"><title>YAZAN ALARAB (Jordan): 41.8% walking</title></circle>
+<circle class="player" cx="694.5" cy="429.8" r="6.5"><title>Victor LINDELOF (Sweden): 41.8% walking</title></circle>
+<circle class="player" cx="696.4" cy="485.8" r="6.5"><title>Fidel ESCOBAR (Panama): 41.9% walking</title></circle>
+<circle class="player" cx="696.9" cy="700.0" r="6.5"><title>Steve KAPUADI (Congo DR): 41.9% walking</title></circle>
+<circle class="player" cx="698.4" cy="561.4" r="6.5"><title>Nicolas TAGLIAFICO (Argentina): 41.9% walking</title></circle>
+<circle class="player" cx="700.0" cy="546.0" r="6.5"><title>Jurien GAARI (Curaçao): 42.0% walking</title></circle>
+<circle class="player" cx="702.0" cy="530.6" r="6.5"><title>GABRIEL MAGALHAES (Brazil): 42.0% walking</title></circle>
+<circle class="player" cx="703.4" cy="590.8" r="6.5"><title>Emmanuel AGBADOU (Côte d&#x27;Ivoire): 42.1% walking</title></circle>
+<circle class="player" cx="704.8" cy="515.2" r="6.5"><title>NUNO MENDES (Portugal): 42.1% walking</title></circle>
+<circle class="player" cx="705.5" cy="606.2" r="6.5"><title>Mbekezeli MBOKAZI (South Africa): 42.2% walking</title></circle>
+<circle class="player" cx="705.6" cy="499.8" r="6.5"><title>Stjepan RADELJIC (Bosnia and Herzegovina): 42.2% walking</title></circle>
+<circle class="player" cx="706.5" cy="621.6" r="6.5"><title>Kenan YILDIZ (Türkiye): 42.2% walking</title></circle>
+<circle class="player" cx="707.0" cy="574.0" r="6.5"><title>Reece JAMES (England): 42.2% walking</title></circle>
+<circle class="player" cx="707.5" cy="637.0" r="6.5"><title>Manuel AKANJI (Switzerland): 42.2% walking</title></circle>
+<circle class="player" cx="707.8" cy="474.6" r="6.5"><title>Cyle LARIN (Canada): 42.2% walking</title></circle>
+<circle class="player" cx="708.6" cy="652.4" r="6.5"><title>Abdulla ABDULLAEV (Uzbekistan): 42.2% walking</title></circle>
+<circle class="player" cx="709.5" cy="459.2" r="6.5"><title>Denzel DUMFRIES (Netherlands): 42.3% walking</title></circle>
+<circle class="player" cx="709.9" cy="667.8" r="6.5"><title>AKAM HASHIM (Iraq): 42.3% walking</title></circle>
+<circle class="player" cx="711.1" cy="443.8" r="6.5"><title>Luis DIAZ (Colombia): 42.3% walking</title></circle>
+<circle class="player" cx="712.6" cy="555.8" r="6.5"><title>Odilon KOSSOUNOU (Côte d&#x27;Ivoire): 42.4% walking</title></circle>
+<circle class="player" cx="712.7" cy="683.2" r="6.5"><title>Maxence LACROIX (France): 42.4% walking</title></circle>
+<circle class="player" cx="713.3" cy="428.4" r="6.5"><title>Viktor GYOKERES (Sweden): 42.4% walking</title></circle>
+<circle class="player" cx="713.6" cy="698.6" r="6.5"><title>John McGINN (Scotland): 42.4% walking</title></circle>
+<circle class="player" cx="713.9" cy="413.0" r="6.5"><title>Gideon MENSAH (Ghana): 42.4% walking</title></circle>
+<circle class="player" cx="715.1" cy="540.4" r="6.5"><title>Achraf HAKIMI (Morocco): 42.4% walking</title></circle>
+<circle class="player" cx="715.9" cy="714.0" r="6.5"><title>Dayot UPAMECANO (France): 42.5% walking</title></circle>
+<circle class="player" cx="717.6" cy="585.2" r="6.5"><title>Lenny JOSEPH (Haiti): 42.5% walking</title></circle>
+<circle class="player" cx="719.0" cy="525.0" r="6.5"><title>Redouane HALHAL (Morocco): 42.6% walking</title></circle>
+<circle class="player" cx="719.0" cy="509.6" r="6.5"><title>Ivan TONEY (England): 42.6% walking</title></circle>
+<circle class="player" cx="719.2" cy="613.2" r="6.5"><title>Nahuel MOLINA (Argentina): 42.6% walking</title></circle>
+<circle class="player" cx="719.3" cy="492.8" r="6.5"><title>Marin PONGRACIC (Croatia): 42.6% walking</title></circle>
+<circle class="player" cx="721.0" cy="628.6" r="6.5"><title>Donyell MALEN (Netherlands): 42.6% walking</title></circle>
+<circle class="player" cx="721.2" cy="568.4" r="6.5"><title>LEE Kangin (Korea Republic): 42.6% walking</title></circle>
+<circle class="player" cx="722.2" cy="644.0" r="6.5"><title>Arthur MASUAKU (Congo DR): 42.7% walking</title></circle>
+<circle class="player" cx="723.3" cy="477.4" r="6.5"><title>Brahim DIAZ (Morocco): 42.7% walking</title></circle>
+<circle class="player" cx="723.5" cy="659.4" r="6.5"><title>Abdukodir KHUSANOV (Uzbekistan): 42.7% walking</title></circle>
+<circle class="player" cx="723.6" cy="400.4" r="6.5"><title>Cesar MONTES (Mexico): 42.7% walking</title></circle>
+<circle class="player" cx="726.9" cy="550.2" r="6.5"><title>Rodrigo BENTANCUR (Uruguay): 42.8% walking</title></circle>
+<circle class="player" cx="727.1" cy="597.8" r="6.5"><title>Kerem AKTURKOGLU (Türkiye): 42.8% walking</title></circle>
+<circle class="player" cx="731.0" cy="534.8" r="6.5"><title>Deiver MACHADO (Colombia): 42.9% walking</title></circle>
+<circle class="player" cx="731.2" cy="463.4" r="6.5"><title>Rodrigo DE PAUL (Argentina): 42.9% walking</title></circle>
+<circle class="player" cx="733.6" cy="578.2" r="6.5"><title>Kevin DANSO (Austria): 43.0% walking</title></circle>
+<circle class="player" cx="734.5" cy="519.4" r="6.5"><title>DINEY BORGES (Cabo Verde): 43.0% walking</title></circle>
+<circle class="player" cx="735.3" cy="611.8" r="6.5"><title>Enner VALENCIA (Ecuador): 43.1% walking</title></circle>
+<circle class="player" cx="736.1" cy="562.8" r="6.5"><title>Pedro PORRO (Spain): 43.1% walking</title></circle>
+<circle class="player" cx="738.1" cy="504.0" r="6.5"><title>Ivan PERISIC (Croatia): 43.1% walking</title></circle>
+<circle class="player" cx="738.8" cy="627.2" r="6.5"><title>Sebastian CACERES (Uruguay): 43.2% walking</title></circle>
+<circle class="player" cx="738.9" cy="488.6" r="6.5"><title>ALONSO (Paraguay): 43.2% walking</title></circle>
+<circle class="player" cx="741.6" cy="546.0" r="6.5"><title>Kalidou KOULIBALY (Senegal): 43.2% walking</title></circle>
+<circle class="player" cx="742.0" cy="592.2" r="6.5"><title>MATHEUS CUNHA (Brazil): 43.3% walking</title></circle>
+<circle class="player" cx="744.6" cy="642.6" r="6.5"><title>Abdulkerim BARDAKCI (Türkiye): 43.3% walking</title></circle>
+<circle class="player" cx="744.7" cy="473.2" r="6.5"><title>GOMEZ (Paraguay): 43.3% walking</title></circle>
+<circle class="player" cx="744.8" cy="658.0" r="6.5"><title>Andy ROBERTSON (Scotland): 43.3% walking</title></circle>
+<circle class="player" cx="745.3" cy="456.4" r="6.5"><title>Pau CUBARSI (Spain): 43.4% walking</title></circle>
+<circle class="player" cx="745.5" cy="673.4" r="6.5"><title>Hiroki ITO (Japan): 43.4% walking</title></circle>
+<circle class="player" cx="747.4" cy="530.6" r="6.5"><title>Anass SALAH EDDINE (Morocco): 43.4% walking</title></circle>
+<circle class="player" cx="748.1" cy="572.6" r="6.5"><title>Mohamed Amine BEN HMIDA (Tunisia): 43.4% walking</title></circle>
+<circle class="player" cx="748.1" cy="441.0" r="6.5"><title>James RODRIGUEZ (Colombia): 43.4% walking</title></circle>
+<circle class="player" cx="748.6" cy="688.8" r="6.5"><title>Scott McKENNA (Scotland): 43.5% walking</title></circle>
+<circle class="player" cx="750.1" cy="515.2" r="6.5"><title>OMAR MARMOUSH (Egypt): 43.5% walking</title></circle>
+<circle class="player" cx="752.3" cy="557.2" r="6.5"><title>Ruben VARGAS (Switzerland): 43.6% walking</title></circle>
+<circle class="player" cx="752.5" cy="603.4" r="6.5"><title>Santiago ARIAS (Colombia): 43.6% walking</title></circle>
+<circle class="player" cx="755.0" cy="618.8" r="6.5"><title>John STONES (England): 43.6% walking</title></circle>
+<circle class="player" cx="755.0" cy="499.8" r="6.5"><title>Joel ORDONEZ (Ecuador): 43.6% walking</title></circle>
+<circle class="player" cx="755.2" cy="484.4" r="6.5"><title>Jeremy DOKU (Belgium): 43.6% walking</title></circle>
+<circle class="player" cx="755.6" cy="427.0" r="6.5"><title>Ghislain KONAN (Côte d&#x27;Ivoire): 43.7% walking</title></circle>
+<circle class="player" cx="759.0" cy="543.2" r="6.5"><title>PEDRO NETO (Portugal): 43.8% walking</title></circle>
+<circle class="player" cx="759.8" cy="582.4" r="6.5"><title>Saleh HARDANI (IR Iran): 43.8% walking</title></circle>
+<circle class="player" cx="762.5" cy="527.8" r="6.5"><title>Ricardo RODRIGUEZ (Switzerland): 43.9% walking</title></circle>
+<circle class="player" cx="764.0" cy="567.0" r="6.5"><title>Jorgen STRAND LARSEN (Norway): 43.9% walking</title></circle>
+<circle class="player" cx="764.7" cy="631.4" r="6.5"><title>MOHAMED KANNO (Saudi Arabia): 43.9% walking</title></circle>
+<circle class="player" cx="766.9" cy="596.4" r="6.5"><title>Djed SPENCE (England): 44.0% walking</title></circle>
+<circle class="player" cx="767.5" cy="512.4" r="6.5"><title>Alexander ISAK (Sweden): 44.0% walking</title></circle>
+<circle class="player" cx="769.1" cy="611.8" r="6.5"><title>Bradley BARCOLA (France): 44.1% walking</title></circle>
+<circle class="player" cx="769.4" cy="494.2" r="6.5"><title>Noni MADUEKE (England): 44.1% walking</title></circle>
+<circle class="player" cx="771.5" cy="553.0" r="6.5"><title>Noussair MAZRAOUI (Morocco): 44.1% walking</title></circle>
+<circle class="player" cx="771.6" cy="478.8" r="6.5"><title>Jhon ARIAS (Colombia): 44.1% walking</title></circle>
+<circle class="player" cx="771.8" cy="645.4" r="6.5"><title>Axel TUANZEBE (Congo DR): 44.2% walking</title></circle>
+<circle class="player" cx="773.4" cy="463.4" r="6.5"><title>Hossein KANANI (IR Iran): 44.2% walking</title></circle>
+<circle class="player" cx="775.0" cy="578.2" r="6.5"><title>RENATO VEIGA (Portugal): 44.2% walking</title></circle>
+<circle class="player" cx="776.1" cy="537.6" r="6.5"><title>Grant HANLEY (Scotland): 44.3% walking</title></circle>
+<circle class="player" cx="780.8" cy="522.2" r="6.5"><title>Davinson SANCHEZ (Colombia): 44.4% walking</title></circle>
+<circle class="player" cx="784.0" cy="562.8" r="6.5"><title>Marko ARNAUTOVIC (Austria): 44.5% walking</title></circle>
+<circle class="player" cx="784.8" cy="590.8" r="6.5"><title>Aymeric LAPORTE (Spain): 44.5% walking</title></circle>
+<circle class="player" cx="786.1" cy="606.2" r="6.5"><title>Antonio RUEDIGER (Germany): 44.6% walking</title></circle>
+<circle class="player" cx="791.5" cy="548.8" r="6.5"><title>Tim REAM (USA): 44.7% walking</title></circle>
+<circle class="player" cx="795.3" cy="574.0" r="6.5"><title>Johan MOJICA (Colombia): 44.9% walking</title></circle>
+<circle class="player" cx="796.1" cy="533.4" r="6.5"><title>Cedric BAKAMBU (Congo DR): 44.9% walking</title></circle>
+<circle class="player" cx="797.4" cy="518.0" r="6.5"><title>Jerome OPOKU (Ghana): 44.9% walking</title></circle>
+<circle class="player" cx="799.1" cy="596.4" r="6.5"><title>JOVANE CABRAL (Cabo Verde): 45.0% walking</title></circle>
+<circle class="player" cx="805.3" cy="560.0" r="6.5"><title>ABDULELAH ALAMRI (Saudi Arabia): 45.2% walking</title></circle>
+<circle class="player" cx="813.6" cy="574.0" r="6.5"><title>Anthony GORDON (England): 45.4% walking</title></circle>
+<circle class="player" cx="814.7" cy="547.4" r="6.5"><title>Yoane WISSA (Congo DR): 45.4% walking</title></circle>
+<circle class="player" cx="817.1" cy="532.0" r="6.5"><title>Merih DEMIRAL (Türkiye): 45.5% walking</title></circle>
+<circle class="player" cx="817.6" cy="589.4" r="6.5"><title>Pathe CISS (Senegal): 45.5% walking</title></circle>
+<circle class="player" cx="820.6" cy="516.6" r="6.5"><title>Ramy BENSEBAINI (Algeria): 45.6% walking</title></circle>
+<circle class="player" cx="821.3" cy="604.8" r="6.5"><title>AYMEN HUSSEIN (Iraq): 45.6% walking</title></circle>
+<circle class="player" cx="821.9" cy="501.2" r="6.5"><title>Kristoffer AJER (Norway): 45.7% walking</title></circle>
+<circle class="player" cx="822.8" cy="561.4" r="6.5"><title>Ferran TORRES (Spain): 45.7% walking</title></circle>
+<circle class="player" cx="825.1" cy="620.2" r="6.5"><title>Chancel MBEMBA (Congo DR): 45.8% walking</title></circle>
+<circle class="player" cx="830.9" cy="547.4" r="6.5"><title>William SALIBA (France): 45.9% walking</title></circle>
+<circle class="player" cx="833.9" cy="572.6" r="6.5"><title>Romelu LUKAKU (Belgium): 46.0% walking</title></circle>
+<circle class="player" cx="845.0" cy="560.0" r="6.5"><title>Edin DZEKO (Bosnia and Herzegovina): 46.4% walking</title></circle>
+<circle class="player" cx="846.4" cy="544.6" r="6.5"><title>Lucas DIGNE (France): 46.4% walking</title></circle>
+<circle class="player" cx="847.6" cy="579.6" r="6.5"><title>Bilal EL KHANNOUSS (Morocco): 46.4% walking</title></circle>
+<circle class="player" cx="848.7" cy="529.2" r="6.5"><title>Brian BROBBEY (Netherlands): 46.5% walking</title></circle>
+<circle class="player" cx="849.8" cy="595.0" r="6.5"><title>Ezri KONSA (England): 46.5% walking</title></circle>
+<circle class="player" cx="851.1" cy="513.8" r="6.5"><title>Raul JIMENEZ (Mexico): 46.5% walking</title></circle>
+<circle class="player" cx="854.4" cy="610.4" r="6.5"><title>Anthony ELANGA (Sweden): 46.6% walking</title></circle>
+<circle class="player" cx="859.9" cy="562.8" r="6.5"><title>Tahith CHONG (Curaçao): 46.8% walking</title></circle>
+<circle class="player" cx="860.4" cy="501.2" r="6.5"><title>Breel EMBOLO (Switzerland): 46.8% walking</title></circle>
+<circle class="player" cx="860.7" cy="539.0" r="6.5"><title>ENDRICK (Brazil): 46.8% walking</title></circle>
+<circle class="player" cx="865.5" cy="578.2" r="6.5"><title>Derrick LUCKASSEN (Ghana): 47.0% walking</title></circle>
+<circle class="player" cx="865.6" cy="593.6" r="6.5"><title>Inaki WILLIAMS (Ghana): 47.0% walking</title></circle>
+<circle class="player" cx="867.6" cy="525.0" r="6.5"><title>BOUALEM KHOUKHI (Qatar): 47.0% walking</title></circle>
+<circle class="player" cx="871.4" cy="551.6" r="6.5"><title>Aissa MANDI (Algeria): 47.2% walking</title></circle>
+<circle class="player" cx="880.3" cy="564.2" r="6.5"><title>PEDRO MIGUEL (Qatar): 47.4% walking</title></circle>
+<circle class="player" cx="889.4" cy="551.6" r="6.5"><title>Jose CANALE (Paraguay): 47.7% walking</title></circle>
+<circle class="player" cx="890.2" cy="576.8" r="6.5"><title>Shoja KHALILZADEH (IR Iran): 47.7% walking</title></circle>
+<circle class="player" cx="891.9" cy="536.2" r="6.5"><title>Junior ALONSO (Paraguay): 47.8% walking</title></circle>
+<circle class="player" cx="892.2" cy="592.2" r="6.5"><title>ALI LAJAMI (Saudi Arabia): 47.8% walking</title></circle>
+<circle class="player" cx="892.6" cy="520.8" r="6.5"><title>Federico VINAS (Uruguay): 47.8% walking</title></circle>
+<circle class="player" cx="892.9" cy="607.6" r="6.5"><title>Gustavo VELAZQUEZ (Paraguay): 47.8% walking</title></circle>
+<circle class="player" cx="898.4" cy="505.4" r="6.5"><title>AKRAM AFIF (Qatar): 48.0% walking</title></circle>
+<circle class="player" cx="903.3" cy="560.0" r="6.5"><title>Eldor SHOMURODOV (Uzbekistan): 48.1% walking</title></circle>
+<circle class="player" cx="912.6" cy="572.6" r="6.5"><title>Armando OBISPO (Curaçao): 48.4% walking</title></circle>
+<circle class="player" cx="916.3" cy="551.6" r="6.5"><title>Promise DAVID (Canada): 48.5% walking</title></circle>
+<circle class="player" cx="921.7" cy="536.2" r="6.5"><title>RAFAEL LEAO (Portugal): 48.7% walking</title></circle>
+<circle class="player" cx="922.5" cy="585.2" r="6.5"><title>Antoine SEMENYO (Ghana): 48.7% walking</title></circle>
+<circle class="player" cx="932.2" cy="560.0" r="6.5"><title>Issa DIOP (Morocco): 49.0% walking</title></circle>
+<circle class="player" cx="935.7" cy="575.4" r="6.5"><title>ALDERETE (Paraguay): 49.1% walking</title></circle>
+<circle class="player" cx="941.7" cy="547.4" r="6.5"><title>Jhon LUCUMI (Colombia): 49.3% walking</title></circle>
+<circle class="player" cx="946.1" cy="586.6" r="6.5"><title>Micky VAN DE VEN (Netherlands): 49.4% walking</title></circle>
+<circle class="player" cx="953.4" cy="560.0" r="6.5"><title>Jhon CORDOBA (Colombia): 49.6% walking</title></circle>
+<circle class="player" cx="966.7" cy="568.4" r="6.5"><title>Willian PACHO (Ecuador): 50.0% walking</title></circle>
+<circle class="player" cx="967.4" cy="553.0" r="6.5"><title>Omar ALDERETE (Paraguay): 50.0% walking</title></circle>
+<circle class="player" cx="984.8" cy="560.0" r="6.5"><title>Lisandro MARTINEZ (Argentina): 50.6% walking</title></circle>
+<circle class="player" cx="992.9" cy="574.0" r="6.5"><title>Luis SUAREZ (Colombia): 50.8% walking</title></circle>
+<circle class="player" cx="1049.3" cy="560.0" r="6.5"><title>Gustavo GOMEZ (Paraguay): 52.5% walking</title></circle>
+<line x1="930.9" y1="508.0" x2="938.7" y2="499.0" stroke="#121212" stroke-width="0.8"/>
+<text x="1018.9" y="492.0" font-size="15" font-weight="700" fill="#121212" text-anchor="middle">Cristiano Ronaldo 49%</text>
+<text x="1023.8" y="607.0" font-size="15" font-weight="700" fill="#121212" text-anchor="middle">Mbappé 50%</text>
+<line x1="925.4" y1="616.0" x2="925.4" y2="621.0" stroke="#121212" stroke-width="0.8"/>
+<text x="957.4" y="632.0" font-size="15" font-weight="700" fill="#121212" text-anchor="middle">Haaland 49%</text>
+<line x1="910.4" y1="479.0" x2="910.4" y2="470.0" stroke="#121212" stroke-width="0.8"/>
+<text x="910.4" y="463.0" font-size="15" font-weight="700" fill="#121212" text-anchor="middle">Yamal 48%</text>
+<line x1="895.5" y1="638.0" x2="895.5" y2="643.0" stroke="#121212" stroke-width="0.8"/>
+<text x="895.5" y="654.0" font-size="15" font-weight="700" fill="#121212" text-anchor="middle">Vinicius Jr 48%</text>
+<line x1="986.3" y1="529.0" x2="986.3" y2="520.0" stroke="#121212" stroke-width="0.8"/>
+<text x="994.3" y="513.0" font-size="15" font-weight="700" fill="#121212" text-anchor="middle">Van Dijk 51%</text>
+<line x1="1128.1" y1="571.0" x2="1128.1" y2="576.0" stroke="#121212" stroke-width="0.8"/>
+<text x="1128.1" y="587.0" font-size="15" font-weight="700" fill="#121212" text-anchor="middle">Romero 55%</text>
+<line x1="660.3" y1="356.0" x2="660.3" y2="347.0" stroke="#121212" stroke-width="0.8"/>
+<text x="660.3" y="340.0" font-size="15" font-weight="700" fill="#121212" text-anchor="middle">Bellingham 41%</text>
+<line x1="589.0" y1="792.0" x2="589.0" y2="797.0" stroke="#121212" stroke-width="0.8"/>
+<text x="589.0" y="808.0" font-size="15" font-weight="700" fill="#121212" text-anchor="middle">Kane 39%</text>
+<line x1="512.8" y1="340.0" x2="512.8" y2="295.0" stroke="#121212" stroke-width="0.8"/>
+<text x="512.8" y="288.0" font-size="15" font-weight="700" fill="#121212" text-anchor="middle">Salah 36%</text>
+<line x1="483.1" y1="799.0" x2="483.1" y2="810.0" stroke="#121212" stroke-width="0.8"/>
+<text x="483.1" y="821.0" font-size="15" font-weight="700" fill="#121212" text-anchor="middle">De Bruyne 35%</text>
+<line x1="380.8" y1="405.0" x2="380.8" y2="360.0" stroke="#121212" stroke-width="0.8"/>
+<text x="372.8" y="353.0" font-size="15" font-weight="700" fill="#121212" text-anchor="middle">Bruno Guimarães 32%</text>
+<line x1="369.7" y1="712.0" x2="369.7" y2="717.0" stroke="#121212" stroke-width="0.8"/>
+<text x="353.7" y="728.0" font-size="15" font-weight="700" fill="#121212" text-anchor="middle">Rodri 32%</text>
+<line x1="267.6" y1="439.0" x2="267.6" y2="430.0" stroke="#121212" stroke-width="0.8"/>
+<text x="267.6" y="423.0" font-size="15" font-weight="700" fill="#121212" text-anchor="middle">Pedri 29%</text>
+<line x1="158.3" y1="611.0" x2="158.3" y2="640.0" stroke="#121212" stroke-width="0.8"/>
+<text x="60.0" y="660.0" font-size="15" font-weight="700" fill="#121212" text-anchor="start">WALKED THE LEAST</text>
+<image href="https://hatscripts.github.io/circle-flags/flags/za.svg" x="60.0" y="673.0" width="16" height="16"/>
+<text x="82.0" y="686.0" font-size="15" font-weight="700" fill="#121212" text-anchor="start">Mofokeng 25%</text>
+<image href="https://hatscripts.github.io/circle-flags/flags/au.svg" x="60.0" y="694.0" width="16" height="16"/>
+<text x="82.0" y="707.0" font-size="15" font-weight="700" fill="#121212" text-anchor="start">Okon-Engstler 25%</text>
+<image href="https://hatscripts.github.io/circle-flags/flags/de.svg" x="60.0" y="715.0" width="16" height="16"/>
+<text x="82.0" y="728.0" font-size="15" font-weight="700" fill="#121212" text-anchor="start">Pavlović 26%</text>
+<image href="https://hatscripts.github.io/circle-flags/flags/gb-sct.svg" x="60.0" y="736.0" width="16" height="16"/>
+<text x="82.0" y="749.0" font-size="15" font-weight="700" fill="#121212" text-anchor="start">Christie 26%</text>
+<image href="https://hatscripts.github.io/circle-flags/flags/jo.svg" x="60.0" y="757.0" width="16" height="16"/>
+<text x="82.0" y="770.0" font-size="15" font-weight="700" fill="#121212" text-anchor="start">Al-Rawabdeh 26%</text>
+<g><title>Lionel MESSI (Argentina): 64.2% walking</title><circle cx="1435.9" cy="560.0" r="21.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/ar.svg" x="1415.9" y="540.0" width="40" height="40"/></g>
+<g><title>CRISTIANO RONALDO (Portugal): 48.9% walking</title><circle cx="930.9" cy="519.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/pt.svg" x="919.9" y="508.0" width="22" height="22"/></g>
+<g><title>Kylian MBAPPE (France): 49.8% walking</title><circle cx="957.8" cy="602.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/fr.svg" x="946.8" y="591.0" width="22" height="22"/></g>
+<g><title>Erling HAALAND (Norway): 48.8% walking</title><circle cx="925.4" cy="605.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/no.svg" x="914.4" y="594.0" width="22" height="22"/></g>
+<g><title>Lamine YAMAL (Spain): 48.3% walking</title><circle cx="910.4" cy="490.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/es.svg" x="899.4" y="479.0" width="22" height="22"/></g>
+<g><title>VINICIUS JUNIOR (Brazil): 47.9% walking</title><circle cx="895.5" cy="627.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/br.svg" x="884.5" y="616.0" width="22" height="22"/></g>
+<g><title>Virgil VAN DIJK (Netherlands): 50.6% walking</title><circle cx="986.3" cy="540.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/nl.svg" x="975.3" y="529.0" width="22" height="22"/></g>
+<g><title>Cristian ROMERO (Argentina): 54.9% walking</title><circle cx="1128.1" cy="560.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/ar.svg" x="1117.1" y="549.0" width="22" height="22"/></g>
+<g><title>Jude BELLINGHAM (England): 40.8% walking</title><circle cx="660.3" cy="367.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/gb-eng.svg" x="649.3" y="356.0" width="22" height="22"/></g>
+<g><title>Harry KANE (England): 38.6% walking</title><circle cx="589.0" cy="781.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/gb-eng.svg" x="578.0" y="770.0" width="22" height="22"/></g>
+<g><title>MOHAMED SALAH (Egypt): 36.3% walking</title><circle cx="512.8" cy="351.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/eg.svg" x="501.8" y="340.0" width="22" height="22"/></g>
+<g><title>Kevin DE BRUYNE (Belgium): 35.5% walking</title><circle cx="483.1" cy="788.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/be.svg" x="472.1" y="777.0" width="22" height="22"/></g>
+<g><title>BRUNO GUIMARAES (Brazil): 32.4% walking</title><circle cx="380.8" cy="416.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/br.svg" x="369.8" y="405.0" width="22" height="22"/></g>
+<g><title>RODRI (Spain): 32.0% walking</title><circle cx="369.7" cy="701.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/es.svg" x="358.7" y="690.0" width="22" height="22"/></g>
+<g><title>PEDRI (Spain): 29.0% walking</title><circle cx="267.6" cy="450.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/es.svg" x="256.6" y="439.0" width="22" height="22"/></g>
+<g><title>Relebohile MOFOKENG (South Africa): 25.1% walking</title><circle cx="139.6" cy="560.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/za.svg" x="128.6" y="549.0" width="22" height="22"/></g>
+<g><title>Paul OKON-ENGSTLER (Australia): 25.3% walking</title><circle cx="147.4" cy="538.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/au.svg" x="136.4" y="527.0" width="22" height="22"/></g>
+<g><title>Aleksandar PAVLOVIC (Germany): 25.8% walking</title><circle cx="164.0" cy="576.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/de.svg" x="153.0" y="565.0" width="22" height="22"/></g>
+<g><title>Ryan CHRISTIE (Scotland): 25.9% walking</title><circle cx="167.1" cy="527.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/gb-sct.svg" x="156.1" y="516.0" width="22" height="22"/></g>
+<g><title>NOOR ALRAWABDEH (Jordan): 26.1% walking</title><circle cx="173.3" cy="597.0" r="12.6" fill="#121212"/><image href="https://hatscripts.github.io/circle-flags/flags/jo.svg" x="162.3" y="586.0" width="22" height="22"/></g>
+<line x1="1435.9" y1="540.0" x2="1435.9" y2="500.0" stroke="#121212" stroke-width="0.8"/>
+<text x="1435.9" y="464.0" class="title" font-size="34" font-weight="900" fill="#121212" text-anchor="middle">Lionel Messi</text>
+<text x="1435.9" y="489.0" font-size="18" font-weight="700" fill="#121212" text-anchor="middle">64% walking</text>
+<text x="60.0" y="966.0" font-size="13" font-weight="400" fill="#6c6c6c" text-anchor="start">Source: FIFA Training Centre, post-match summary reports</text>
+<text x="1540.0" y="966.0" font-size="15" font-weight="700" fill="#121212" text-anchor="end">Gabriel Carbinatto</text>
+</svg>
+</main>
+</body>
 </html>

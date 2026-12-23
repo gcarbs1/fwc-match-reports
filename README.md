@@ -1,26 +1,27 @@
-# Distance vs Top Speed at the 2026 World Cup
+# How Much of It Was Walking
 
-How far did each team run, and how fast, in the group stage of the 2026 World Cup? This project collects the post-match summary reports of the FIFA Training Centre, extracts the physical data tables from each PDF and plots every team by its per-match average distance and top speed.
+How much of the distance covered at the 2026 World Cup was walked? This project downloads the 104 post-match summary reports of the FIFA Training Centre, extracts the physical data of every player and shows the share of each outfield player's distance covered under 7 km/h.
 
-**[Open the chart](https://gcarbs1.github.io/fwc-match-reports/)**
+**[Open the chart](https://gcarbs1.github.io/fwc-match-reports/)** and hover a dot to see the player.
 
-[![Scatter plot of the 48 teams of the 2026 World Cup group stage, drawn as flags by average distance and top speed](viz/distance_vs_top_speed.png)](https://gcarbs1.github.io/fwc-match-reports/)
+[![Swarm chart of 728 outfield players of the 2026 World Cup by share of distance walked, with Lionel Messi alone at 64%](viz/walking_share.png)](https://gcarbs1.github.io/fwc-match-reports/)
 
 ## Summary
 
-- **Reports.** One PDF per match of the FIFA World Cup (2022, 2026), the U-20 World Cup (2023, 2025) and the U-17 World Cup (2023, 2025).
-- **Physical data.** Distance by speed zone, high-speed runs, sprints and top speed, one row per player and match.
-- **Chart.** The 48 teams of the 2026 group stage.
+- **Players.** 728 outfield players with at least 9 km in the tournament, about one full match.
+- **Share walked.** Distance under 7 km/h divided by total distance, over all matches, extra time included.
+- **Result.** The median player walked 37% of their distance. Lionel Messi walked 64%, and the next player 55%.
 
 ## Structure
 
 | path | content |
 |---|---|
-| [`notebooks/00-data_collection.ipynb`](notebooks/00-data_collection.ipynb) | reads the report hubs, builds the match index and downloads the PDFs |
-| [`notebooks/01-physical_data_extraction.ipynb`](notebooks/01-physical_data_extraction.ipynb) | extracts the physical data tables and builds the data of the chart |
+| [`notebooks/00-data_collection.ipynb`](notebooks/00-data_collection.ipynb) | reads the report hubs and downloads the PDFs |
+| [`notebooks/01-physical_data_extraction.ipynb`](notebooks/01-physical_data_extraction.ipynb) | extracts the physical data tables and the position of each player |
+| [`notebooks/02-walking_chart.ipynb`](notebooks/02-walking_chart.ipynb) | computes the share walked and draws the chart |
 | `data/raw/` | report index, and the downloaded PDFs (not versioned) |
-| `data/processed/` | physical data tables, not versioned |
-| `index.html`, `html/` | the chart |
+| `data/processed/` | player-match table, not versioned |
+| `index.html` | the chart |
 | `viz/` | image of the chart |
 
 ## Setup
@@ -29,6 +30,7 @@ How far did each team run, and how fast, in the group stage of the 2026 World Cu
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python -m playwright install chromium
 ```
 
-Run the notebooks in order. The first run downloads about 430 reports, more than 2 GB, and files already on disk are reused.
+Run the notebooks in order. The first run downloads about 600 MB of reports, and files already on disk are reused.

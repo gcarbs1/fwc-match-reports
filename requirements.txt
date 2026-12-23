@@ -3,6 +3,7 @@ ipykernel>=7.3,<8
 jupyter>=1.1,<2
 lxml>=6.1,<7
 pandas>=2.3,<3
+playwright>=1.66,<2
 pymupdf>=1.26,<2
 requests>=2.34,<3
 tqdm>=4.69,<5
